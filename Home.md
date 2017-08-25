@@ -34,11 +34,30 @@ $R_HOME/etc/Rprofile.site
 qq <- function() { q("no") }
 ```
 
-```
+```splus
 print(version)
 
 print(.libPaths())
 [1] "C:/Tools/R/RLibs-3.2.5"     "C:/Tools/R/R-3.2.5/library"
+```
+
+# Packages
+## Package Management
+```splus
+# list installed packages
+installed.packages()
+
+# open a window with package listing by library
+library()
+# Packages in library 'C:/Tools/R/R-3.2.5/library':
+# ...
+```
+
+
+## Load a Pacakge
+```splus
+library(tools)
+
 ```
 
 # References
