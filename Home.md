@@ -19,6 +19,19 @@ setx R_HOME_bin %R_HOME%\bin\x64
 setx R_LIBS "C:\Tools\R\RLibs-3.2.5"
 ```
 
+## Rprofile.site
+$R_HOME/etc/Rprofile.site
+
+```splus
+# set a site library
+# .Library.site <- file.path(chartr("\\", "/", R.home()), "site-library")
+Sys.setenv(R_LIBS = "T:/PortableApps/R/R_lib_32")
+.libPaths(Sys.getenv('R_LIBS'))
+
+# alias qq to exit without asking for saving
+qq <- function() { q("no") }
+```
+
 
 # References
 https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
