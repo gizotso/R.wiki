@@ -18,7 +18,7 @@ setx R_HOME "C:\Tools\R\R-3.2.5"
 setx R_HOME_bin %R_HOME%\bin\x64
 setx R_LIBS "C:\Tools\R\RLibs-3.2.5"
 ```
-## .Renviron / Renviron.site
+## Environment Variables : .Renviron / Renviron.site
 Setting environment variables (ignored if R invoked with --no-environ)
 * Renviron.site : At startup, Lookup : 1.$R_ENVIRON, 2. if unset/empty, $R_HOME/etc/Renviron.site.
   Note : this config file does not exists on a factory-fresh install
@@ -37,6 +37,8 @@ R_LIBS=C:/R/library
 * .Rprofile (ignored if R invoked with --no-init-file)
   Lookup : 1. current dir, 2. user's home directory and sources it into the user workspace.
    
+`R> example(startup)` will provide Renviron and Rprofile examples
+
 ```splus
 # set a site library
 # .Library.site <- file.path(chartr("\\", "/", R.home()), "site-library")
