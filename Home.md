@@ -4,15 +4,16 @@
 * R_HOME : R directory
 * R_HOME_bin : where you find R executables (R.exe, Egui.exe,...) 
 * R_LIBS (optional): custom directory for R packages
-```dos
+```bat
 :: ------ SetEnv.bat ----- 
 :: R setup (since R3.2 need to tweak to point correct version i386/x64)
 set R_HOME=C:\Tools\R\R-3.2.5
 IF "%PROCESSOR_ARCHITECTURE%"=="x86" (set R_HOME_bin=%R_HOME%\bin\i386) else (set R_HOME_bin=%R_HOME%\bin\x64)
 set PATH=%R_HOME_bin%;%PATH%
 ```
-```shell
-:: Set en variables permanently for current user (need to restart Cmd to be effective: echo %R_HOME%)
+```bat
+:: Set en variables permanently for current user 
+:: (need to restart Cmd to be effective: echo %R_HOME%)
 setx R_HOME "C:\Tools\R\R-3.2.5"
 setx R_HOME_bin %R_HOME%\bin\x64
 setx R_LIBS "C:\Tools\R\RLibs-3.2.5"
