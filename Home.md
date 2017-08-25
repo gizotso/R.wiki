@@ -4,7 +4,7 @@
 * R_HOME : R directory
 * R_HOME_bin : where you find R executables (R.exe, Egui.exe,...) 
 * R_LIBS (optional): custom directory for R packages
-```shell
+```dos
 :: ------ SetEnv.bat ----- 
 :: R setup (since R3.2 need to tweak to point correct version i386/x64)
 set R_HOME=C:\Tools\R\R-3.2.5
