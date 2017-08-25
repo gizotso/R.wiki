@@ -25,13 +25,21 @@ $R_HOME/etc/Rprofile.site
 ```splus
 # set a site library
 # .Library.site <- file.path(chartr("\\", "/", R.home()), "site-library")
-Sys.setenv(R_LIBS = "T:/PortableApps/R/R_lib_32")
+# if R_LIBS env variable is not set
+# Sys.setenv(R_LIBS = "T:/PortableApps/R/R_lib_32")
+# add R_LIBS to library Path
 .libPaths(Sys.getenv('R_LIBS'))
 
 # alias qq to exit without asking for saving
 qq <- function() { q("no") }
 ```
 
+```
+print(version)
+
+print(.libPaths())
+[1] "C:/Tools/R/RLibs-3.2.5"     "C:/Tools/R/R-3.2.5/library"
+```
 
 # References
 https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
