@@ -18,18 +18,25 @@ setx R_HOME "C:\Tools\R\R-3.2.5"
 setx R_HOME_bin %R_HOME%\bin\x64
 setx R_LIBS "C:\Tools\R\RLibs-3.2.5"
 ```
-
-## Rpofile (.Rprofile / Rprofile.site)
-$R_HOME/etc/Rprofile.site
+## .Renviron / Renviron.site
+Setting environment variables (ignored if R invoked with --no-environ)
+* Renviron.site : At startup, Lookup : 1.$R_ENVIRON, 2. if unset/empty, $R_HOME/etc/Renviron.site.
+  Note : this config file does not exists on a factory-fresh install
+* .Renviron :1. current dir, 2. user's home directory
 
 ```bat
 ## Linux
 R_LIBS=~/R/library
-
 ## Windows
 R_LIBS=C:/R/library
 ```
 
+## Startup script : Rprofile (.Rprofile / Rprofile.site)
+* Rprofile.site (ignored if R invoked with --no-site-file)
+  Lookup : $R_PROFILE, if unset try $R_HOME/etc/Rprofile.site. This code is loaded into package base
+* .Rprofile (ignored if R invoked with --no-init-file)
+  Lookup : 1. current dir, 2. user's home directory and sources it into the user workspace.
+   
 ```splus
 # set a site library
 # .Library.site <- file.path(chartr("\\", "/", R.home()), "site-library")
@@ -49,7 +56,6 @@ print(.libPaths())
 [1] "C:/Tools/R/RLibs-3.2.5"     "C:/Tools/R/R-3.2.5/library"
 ```
 
-## .Renviron / Renviron.site
 
 # Packages
 ## Package Management
@@ -71,6 +77,9 @@ library(tools)
 ```
 
 # References
+## Setup
+* https://csgillespie.github.io/efficientR/3-3-r-startup.html
+
 https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
 https://www.rstudio.com/resources/cheatsheets/
 
