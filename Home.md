@@ -19,8 +19,16 @@ setx R_HOME_bin %R_HOME%\bin\x64
 setx R_LIBS "C:\Tools\R\RLibs-3.2.5"
 ```
 
-## Rprofile.site
+## Rpofile (.Rprofile / Rprofile.site)
 $R_HOME/etc/Rprofile.site
+
+```bat
+## Linux
+R_LIBS=~/R/library
+
+## Windows
+R_LIBS=C:/R/library
+```
 
 ```splus
 # set a site library
@@ -40,6 +48,8 @@ print(version)
 print(.libPaths())
 [1] "C:/Tools/R/RLibs-3.2.5"     "C:/Tools/R/R-3.2.5/library"
 ```
+
+## .Renviron / Renviron.site
 
 # Packages
 ## Package Management
