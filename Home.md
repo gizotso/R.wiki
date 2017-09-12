@@ -62,8 +62,24 @@ print(.libPaths())
 # Packages
 ## Package Management
 ```splus
-# list installed packages
+# list installed packages : package, LibPath, Version, Priority, Depends, Imports, ...
 installed.packages()
+
+ip0 = as.data.frame(installed.packages())
+# colnames(ip) to see all available columns
+
+ip = as.data.frame(installed.packages()[,c(1,3:4)])
+rownames(ip) <- NULL
+# ignoring packages that comes with R (priority = base/recommended/...)
+ip <- ip[is.na(ip$Priority),1:2,drop=FALSE]
+print(ip, row.names=FALSE)
+
+# available packages : package, Version, Priority, Depends, Imports, ...
+ap <- as.data.frame(available.packages())
+ap["devtools",c("Version","Depends","Imports","Suggests")]
+
+ap <- available.packages()
+ap["ggplot2","Depends"]
 
 # open a window with package listing by library
 library()
