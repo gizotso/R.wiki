@@ -70,13 +70,21 @@ ip0 = as.data.frame(installed.packages())
 
 ip = as.data.frame(installed.packages()[,c(1,3:4)])
 rownames(ip) <- NULL
+# packages that comes with R
+ip_default <- ip[!is.na(ip$Priority),1:3,drop=FALSE]
 # ignoring packages that comes with R (priority = base/recommended/...)
 ip <- ip[is.na(ip$Priority),1:2,drop=FALSE]
 print(ip, row.names=FALSE)
 
+
+
 # available packages : package, Version, Priority, Depends, Imports, ...
 ap <- as.data.frame(available.packages())
 ap["devtools",c("Version","Depends","Imports","Suggests")]
+ap["Hmisc",]$Depends
+
+my_package_list=c("devtools", "Hmisc", "reshape2")
+my_package_list_depends = ap[my_package_list, c("Version","Depends","Imports","Suggests")]
 
 ap <- available.packages()
 ap["ggplot2","Depends"]
@@ -103,10 +111,26 @@ library(tools)
 
 * https://shiny.rstudio.com/gallery/
 
+* R Language Documentation : https://rdrr.io/r/
+
 * http://tidyr.tidyverse.org/
 * stringr
 * lubridate
 
 # Best packages
 
-* 
+- [x] devtools
+- [x] reshape2
+- [x] dplyr
+- [x] gplots
+- [x] ggplot2
+- [x] tables
+- [x] corrplot
+- [x] Hmisc
+- [x] ggExtra
+- [x] ggExtra
+- [x] ggExtra
+- [x] ggExtra
+- [x] ggExtra
+- [x] lessR
+
