@@ -1,3 +1,21 @@
+[logo]: https://www.r-project.org/Rlogo.png "R project"
+
+* [R : The R Project for Statistical Computing](https://www.r-project.org/)
+* [CRAN : The Comprehensive R Archive Network](http://cran.r-project.org/)
+   * CRAN Manual :http://cran.us.r-project.org/manuals.html
+   * R-Intro : https://cran.r-project.org/doc/manuals/r-release/R-intro.html 
+* [Microsoft R Open : Enhanced R distribution (formerly known as RRO Revolution R Open from Revolution Analytics)](http://mran.revolutionanalytics.com/rro/)
+   * https://mran.microsoft.com/
+
+* [ R-bloggers](http://www.r-bloggers.com/)
+* [ R programming Wikibook](https://en.wikibooks.org/wiki/R_Programming)
+* [Cookbook for R](http://www.cookbook-r.com )
+* [Learning R @wordpress](http://learnr.wordpress.com/)
+* [Jonathan Baron'R Help page](http://search.r-project.org/) 
+* [R in action book](https://www.manning.com/books/r-in-action)
+* [R for SAS and SPSS users](http://r4stats.com/books/free-version)
+
+
 # R References
 * https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
 * https://www.rstudio.com/resources/cheatsheets/
@@ -5,3 +23,11 @@
 * R Language Documentation : https://rdrr.io/r/
 
 # Getting Help
+* [R documentation](https://www.rdocumentation.org/)
+
+# Stats with R
+Data Mining / Statistics
+* Stat Teach R : http://statsteachr.org/
+* Quick-R : http://www.statmethods.net/index.html
+* [R-Tutor An R Introduction to Statistics](http://www.r-tutor.com/)
+* [Smith College - Mathematics and Statistics / SAS and R examples](http://www.math.smith.edu/~nhorton/)
