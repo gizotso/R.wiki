@@ -1,5 +1,9 @@
 [logo]: https://www.r-project.org/Rlogo.png "R project"
 
+# Getting Help
+* [R documentation](https://www.rdocumentation.org/)
+* [R Language Documentation](https://rdrr.io/r/)
+
 ```
 ls() : list objects in the search path
 help.start() : start the help
@@ -14,6 +18,36 @@ setwd("C:/data") : Set the working dir
 apropos("topic") #names of all objects in the search list matching the regexp "topic")
 str(a) # display the internal structure of an R object
 ```
+
+## R Workspace (R session image -> .RData / .rda)
+```
+load("T:\\SW Dev\\R project\\statsTeachR\\introR_21_1.0\\introR\\source\\labs\\.RData")      
+save.image("d:\\urrutiaa\\Desktop\\wk_img.RData") 
+# <=> save(list=ls (all=TRUE), file="””:\\...\wk_img.RData")”
+
+save.image(file="~Documents/Logiciels/R/test.rda") 
+load("~Documents/Logiciels/R/test.rda")
+```
+
+## Working Dir
+`getwd()` : Get Working Dir
+
+```
+setwd("T:/SW Dev/R project/statsTeachR/introR_21_1.0")
+setwd("T:/SW Dev/R project/statsTeachR/meanCI_19_1.0/meanCI/labs")
+source("l“b1_code1.R")”
+
+#set working dir to home
+setwd("~")
+setwd("~/Desktop")
+getwd()
+## [1] "d:/urrutiaa/My Documents"
+
+# Lists the content of the working directory
+dir() 
+list.files()
+```
+
 
 * [R : The R Project for Statistical Computing](https://www.r-project.org/)
 * [CRAN : The Comprehensive R Archive Network](http://cran.r-project.org/)
@@ -35,10 +69,6 @@ str(a) # display the internal structure of an R object
 * https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
 * https://www.rstudio.com/resources/cheatsheets/
 * https://shiny.rstudio.com/gallery/
-* R Language Documentation : https://rdrr.io/r/
-
-# Getting Help
-* [R documentation](https://www.rdocumentation.org/)
 
 # Stats with R
 Data Mining / Statistics
