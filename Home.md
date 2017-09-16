@@ -1,5 +1,20 @@
 [logo]: https://www.r-project.org/Rlogo.png "R project"
 
+```
+ls() : list objects in the search path
+help.start() : start the help
+history() : 
+q() : quit
+?ls : display help on a function
+help("*") : display help on arithmetic operator
+help("bs", try.all.packages = TRUE)
+getwd() : Get working directory
+setwd("C:/data") : Set the working dir
+
+apropos("topic") #names of all objects in the search list matching the regexp "topic")
+str(a) # display the internal structure of an R object
+```
+
 * [R : The R Project for Statistical Computing](https://www.r-project.org/)
 * [CRAN : The Comprehensive R Archive Network](http://cran.r-project.org/)
    * CRAN Manual :http://cran.us.r-project.org/manuals.html
