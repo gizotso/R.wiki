@@ -14,7 +14,7 @@
 * [Jonathan Baron'R Help page](http://search.r-project.org/) 
 * [R in action book](https://www.manning.com/books/r-in-action)
 * [R for SAS and SPSS users](http://r4stats.com/books/free-version)
-
+* [R you ready - videos links](https://ryouready.wordpress.com/r-videos/)
 
 # R References
 * https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
@@ -27,7 +27,8 @@
 
 # Stats with R
 Data Mining / Statistics
-* Stat Teach R : http://statsteachr.org/
-* Quick-R : http://www.statmethods.net/index.html
+* [Stat Teach R](http://statsteachr.org/)
+* [Quick-R](http://www.statmethods.net/index.html)
 * [R-Tutor An R Introduction to Statistics](http://www.r-tutor.com/)
+* [HSAUR2: A Handbook of Statistical Analyses Using R @CRAN](http://cran.r-project.org/web/packages/HSAUR2/index.html)
 * [Smith College - Mathematics and Statistics / SAS and R examples](http://www.math.smith.edu/~nhorton/)
