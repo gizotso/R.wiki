@@ -22,11 +22,11 @@ str(a) # display the internal structure of an R object
 ## R Workspace (R session image -> .RData / .rda)
 ```
 load("T:\\SW Dev\\R project\\statsTeachR\\introR_21_1.0\\introR\\source\\labs\\.RData")      
-save.image("d:\\urrutiaa\\Desktop\\wk_img.RData") 
-# <=> save(list=ls (all=TRUE), file="””:\\...\wk_img.RData")”
+save.image("c:\\users\\family\\Desktop\\wk_img.RData") 
+# <=> save(list=ls(all=TRUE), file="c:\\...\wk_img.RData")
 
-save.image(file="~Documents/Logiciels/R/test.rda") 
-load("~Documents/Logiciels/R/test.rda")
+save.image(file="~/Logiciels/R/test.rda") 
+load("~/Logiciels/R/test.rda")
 ```
 
 ## Working Dir
@@ -34,10 +34,10 @@ load("~Documents/Logiciels/R/test.rda")
 
 ```
 setwd("T:/SW Dev/R project/statsTeachR/introR_21_1.0")
-setwd("T:/SW Dev/R project/statsTeachR/meanCI_19_1.0/meanCI/labs")
-source("l“b1_code1.R")”
+source("lab1_code1.R")
 
-#set working dir to home
+#set working dir to user's home dir
+path.expand("~") # ~ -> $HOME
 setwd("~")
 setwd("~/Desktop")
 getwd()
