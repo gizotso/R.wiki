@@ -293,39 +293,3 @@ local({r <- getOption("repos")
 ```
 my_package_list=c("devtools", "Hmisc", "reshape2", "dplyr", "gplots", "ggplot2", "ggExtra", "playwith", "gridExtra", "prettyR", "psych", "lessR", "tables", "xtable", "xlsx", "corrplot", "psy", "Epi", "MASS", "foreign", "XLConnect", "RCurl", "htmlTable", "knitr", "rmarkdown", "shiny", "shinyjs", "twitteR", "wordcloud")
 ```
-
-# R IDE
-- R Studio : https://www.rstudio.com/
-- R commander (Rcmdr package)
-- Rattle/TogaWare : Rattle: A Graphical User Interface for Data Mining using R
-   - http://rattle.togaware.com/
-   - http://rattle.togaware.com/rattle-install-mswindows.html
-   - Book : Data mining with Rattle and R
-- Rexcel
-- Plugin eclipse: StatET (walware)
-   - `install.packages(c("rj", "rj.gd"), repos="http://download.walware.de/rj-1.1")`
-   - For RJ 2.0 (StatET 3.4):
-`install.packages(c("rj", "rj.gd"), repos="http://download.walware.de/rj-2.0")`
-
-
-# Web interfaces for R / R Web Application
-- [R Web Interfaces](https://cran.r-project.org/doc/FAQ/R-FAQ.html#R-Web-Interfaces)
-- [Rook : a web server interface for R](http://cran.r-project.org/web/packages/Rook/index.html )
-- [Rapache : Web Application Development with R and Apache](http://rapache.net/)
-   - [Blog](http://www.r-bloggers.com/r-web-application-%E2%80%93-%E2%80%9Chello-world%E2%80%9D-using-rapache-7min-video-tutorial/)
-   - http://www.r-statistics.com/2010/02/r-web-application-hello-world-using-rapache-7min-video-tutorial/
-- https://www.opencpu.org/
-- Rserve, R-node
-- Shiny by Rstudio : a web application framework (based on node.js)
-shinydata
-   - http://www.r-bloggers.com/search/shiny
-- ShinyApps
-   - http://www.statstudio.net/free-tools/dists/
-   - http://www.showmeshiny.com/
-
-
-
-- R >Ipython notebook
-   - http://stackoverflow.com/questions/18917069/r-is-there-something-like-ipython-notebook-for-r
-   - http://www.r-bloggers.com/ipython-notebook-for-r-quickstart-for-ubuntu/
-   - http://stackoverflow.com/questions/10294052/a-web-interface-to-an-r-program
