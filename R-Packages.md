@@ -272,9 +272,11 @@ local({r <- getOption("repos")
 * hints : hints(fit) # returns a list of function using lm objects.
 * descr :  functions to describe weighted categorical variables and functions to facilitate the character encoding conversion of objects.
 * Hmisc (Harrel Miscellaneaous): many functions useful for data analysis, high-level graphics, utility operations, functions for computing sample size and power, importing datasets, imputing missing values, advanced table making, variable clustering, character string manipulation, conversion of R objects to LaTeX code, and recoding variables
+
+* [Great R packages for data import, wrangling and visualization @computerworld](https://www.computerworld.com/article/2921176/business-intelligence/great-r-packages-for-data-import-wrangling-visualization.html)
 * [Top 100 R packages 2013](http://www.r-statistics.com/2013/06/top-100-r-packages-for-2013-jan-may/)
 * [Quick list of useful packages](https://support.rstudio.com/hc/en-us/articles/201057987-Quick-list-of-useful-R-packages)
-
+* [awesome R](https://awesome-r.com/)
 
 
 ```
