@@ -3,7 +3,7 @@
 # Getting Help
 * [R documentation](https://www.rdocumentation.org/)
 * [R Language Documentation](https://rdrr.io/r/)
-
+* [R Open (Microsoft](https://mran.microsoft.com/packages/)
 ```
 ls() : list objects in the search path
 help.start() : start the help
@@ -18,7 +18,7 @@ setwd("C:/data") : Set the working dir
 apropos("topic") #names of all objects in the search list matching the regexp "topic")
 str(a) # display the internal structure of an R object
 ```
-
+# R Session
 ## R Workspace (R session image -> .RData / .rda)
 ```
 load("T:\\SW Dev\\R project\\statsTeachR\\introR_21_1.0\\introR\\source\\labs\\.RData")      
@@ -65,7 +65,6 @@ list.files()
 * [R for SAS and SPSS users](http://r4stats.com/books/free-version)
 * [R you ready - videos links](https://ryouready.wordpress.com/r-videos/)
 
-# R References
 * https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
 * https://www.rstudio.com/resources/cheatsheets/
 * https://shiny.rstudio.com/gallery/
