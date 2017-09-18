@@ -1,4 +1,4 @@
-[logo]: https://www.r-project.org/Rlogo.png "R project"
+[![R Project](https://www.r-project.org/Rlogo.png)
 
 # Getting Help
 * [R documentation](https://www.rdocumentation.org/)
@@ -7,7 +7,7 @@
 ```
 ls() : list objects in the search path
 help.start() : start the help
-history() : 
+history() :
 q() : quit
 ?ls : display help on a function
 help("*") : display help on arithmetic operator
@@ -22,10 +22,10 @@ str(a) # display the internal structure of an R object
 ## R Workspace (R session image -> .RData / .rda)
 ```
 load("T:\\SW Dev\\R project\\statsTeachR\\introR_21_1.0\\introR\\source\\labs\\.RData")      
-save.image("c:\\users\\family\\Desktop\\wk_img.RData") 
+save.image("c:\\users\\family\\Desktop\\wk_img.RData")
 # <=> save(list=ls(all=TRUE), file="c:\\...\wk_img.RData")
 
-save.image(file="~/Logiciels/R/test.rda") 
+save.image(file="~/Logiciels/R/test.rda")
 load("~/Logiciels/R/test.rda")
 ```
 
@@ -44,15 +44,15 @@ getwd()
 ## [1] "d:/urrutiaa/My Documents"
 
 # Lists the content of the working directory
-dir() 
+dir()
 list.files()
 ```
 
-
+# R References
 * [R : The R Project for Statistical Computing](https://www.r-project.org/)
 * [CRAN : The Comprehensive R Archive Network](http://cran.r-project.org/)
    * CRAN Manual :http://cran.us.r-project.org/manuals.html
-   * R-Intro : https://cran.r-project.org/doc/manuals/r-release/R-intro.html 
+   * R-Intro : https://cran.r-project.org/doc/manuals/r-release/R-intro.html
 * [Microsoft R Open : Enhanced R distribution (formerly known as RRO Revolution R Open from Revolution Analytics)](http://mran.revolutionanalytics.com/rro/)
    * https://mran.microsoft.com/
 
@@ -60,7 +60,7 @@ list.files()
 * [ R programming Wikibook](https://en.wikibooks.org/wiki/R_Programming)
 * [Cookbook for R](http://www.cookbook-r.com )
 * [Learning R @wordpress](http://learnr.wordpress.com/)
-* [Jonathan Baron'R Help page](http://search.r-project.org/) 
+* [Jonathan Baron'R Help page](http://search.r-project.org/)
 * [R in action book](https://www.manning.com/books/r-in-action)
 * [R for SAS and SPSS users](http://r4stats.com/books/free-version)
 * [R you ready - videos links](https://ryouready.wordpress.com/r-videos/)

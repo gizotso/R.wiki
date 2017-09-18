@@ -122,8 +122,20 @@ install.packages(c("rj", "r.gd"), repos=http://download.walware.de/rj-1.1)
 install.packages("rattle", repos="http://rattle.togaware.com", type="source")
 ```
 
+* Package Manager : PacMan https://cran.r-project.org/web/packages/pacman/vignettes/Introduction_to_pacman.html
 * https://stackoverflow.com/questions/25017195/install-a-local-r-package-with-dependencies-from-cran-mirror
 * https://stackoverflow.com/questions/4090169/elegant-way-to-check-for-missing-packages-and-install-them
+* https://stackoverflow.com/questions/9341635/check-for-installed-packages-before-running-install-packages
+```
+pkgTest <- function(x)
+  {
+    if (!require(x,character.only = TRUE))
+    {
+      install.packages(x,dep=TRUE)
+        if(!require(x,character.only = TRUE)) stop("Package not found")
+    }
+  }
+```
 
 ### Install from source files
 download.packages()
@@ -226,57 +238,10 @@ local({r <- getOption("repos")
 * https://cran.r-project.org/doc/contrib/Lemon-kickstart/kr_pack.html
 
 
-# Best packages
-
-- [x] devtools
-   - stringr : Make it easier to work with strings. See also tm, tau, scraper, languageR
-- [x] Hmisc (default)
-- [x] reshape2
-- [x] dplyr : A Grammar of Data Manipulation (next iteration of plyr, split-apply-combine paradigm for R)
-- [x] gplots
-- [x] [ggplot2](http://ggplot2.org/) : A plotting system for R, based on the grammar of graphics, which tries to take the good parts of base and lattice graphics and none of the bad parts.
-- [x] ggExtra
-- [x] playwith
-- [x] gridExtra
-- [x] prettyR : pretty descriptive Stats
-- [x] psych
-- [x] lessR
-- [x] tables
-- [x] xtable
-- [x] xlsx
-- [x] corrplot
-- [x] psy
-- [x] Epi
-- [x] MASS
-- [x] foreign
-- [x] XLConnect
-- [x] RCurl
-- [x] htmlTable
-- [x] knitr
-- [x] rmarkdown
-- [x] shiny
-- [x] shinyjs
-- [x] twitteR
-- [x] wordcloud
-
-* R markdown / R Notebook : formatR, caTools, rprojroot, rmarkdown
-* plotly : D3.JS Charts and Maps for R
-* used @ti : mvoutlier, Design, R.oo, tseries, plotrix
-* [TidyVerse](http://tidyr.tidyverse.org/): ggplot2, dplyr, readr, tidyr, purr
-* lubridate : Make Dealing with Dates a Little Easier
-* datasets, AER, Ecdat
-* [foreach](https://mran.microsoft.com/package/foreach/) : Provides Foreach Looping Construct for R
-* XLConnect, xlsReadWrite, foreign, speedR, sas7bdat, SASxport, RODBC
-* Epicalc, msm, alr3, car, Zelig, sfsmisc
-* R.utils, caroline, memisc, gdata
-* hints : hints(fit) # returns a list of function using lm objects.
-* descr :  functions to describe weighted categorical variables and functions to facilitate the character encoding conversion of objects.
-* Hmisc (Harrel Miscellaneaous): many functions useful for data analysis, high-level graphics, utility operations, functions for computing sample size and power, importing datasets, imputing missing values, advanced table making, variable clustering, character string manipulation, conversion of R objects to LaTeX code, and recoding variables
-
-* [Great R packages for data import, wrangling and visualization @computerworld](https://www.computerworld.com/article/2921176/business-intelligence/great-r-packages-for-data-import-wrangling-visualization.html)
-* [Top 100 R packages 2013](http://www.r-statistics.com/2013/06/top-100-r-packages-for-2013-jan-may/)
-* [Quick list of useful packages](https://support.rstudio.com/hc/en-us/articles/201057987-Quick-list-of-useful-R-packages)
-* [awesome R](https://awesome-r.com/)
+# Install my Packages
+```
+my_package_list=c("devtools", "Hmisc", "reshape2", "dplyr", "gplots", "ggplot2", "ggExtra", "playwith", "gridExtra", "prettyR", "psych", "lessR", "tables", "xtable", "xlsx", "corrplot", "psy", "Epi", "MASS", "foreign", "XLConnect", "RCurl", "htmlTable", "knitr", "rmarkdown", "shiny", "shinyjs", "twitteR", "wordcloud")
+```
 
 
 ```
@@ -289,9 +254,4 @@ local({r <- getOption("repos")
 ## htmlTable : ## dependencies formatR, highr, markdown, yaml, knitr
 ## shiny : ## crayon, XML, httpuv, htmltools, Cairo, testthat
 ## Rmcdr :## dependencies zoo, sandwich, e1071, RcmdrMisc, tcltk2, abind
-```
-
-# Install my Packages
-```
-my_package_list=c("devtools", "Hmisc", "reshape2", "dplyr", "gplots", "ggplot2", "ggExtra", "playwith", "gridExtra", "prettyR", "psych", "lessR", "tables", "xtable", "xlsx", "corrplot", "psy", "Epi", "MASS", "foreign", "XLConnect", "RCurl", "htmlTable", "knitr", "rmarkdown", "shiny", "shinyjs", "twitteR", "wordcloud")
 ```
