@@ -13,6 +13,7 @@
 * Epicalc, msm, alr3, Zelig, sfsmisc
 * R.utils, caroline, memisc, gdata
 * descr :  functions to describe weighted categorical variables and functions to facilitate the character encoding conversion of objects.
+* R in Jupyter Notebooks : https://irkernel.github.io/ (repr, IRdisplay, evaluate, crayon, pbdZMQ, devtools, uuid, digest + [IRkernel](https://github.com/IRkernel/IRkernel))
 
 
 * [Great R packages for data import, wrangling and visualization @computerworld](https://www.computerworld.com/article/2921176/business-intelligence/great-r-packages-for-data-import-wrangling-visualization.html)

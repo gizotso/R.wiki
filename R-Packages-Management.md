@@ -3,9 +3,14 @@
 * http://en.wikibooks.org/wiki/R_Programming/Packages
 * https://www.r-bloggers.com/installing-r-packages/
 * [Search Path for package (libPaths)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/libPaths.html)
-* default (3.1.0 - 2014 portableApps) : basen boot, class, cluster, codetools, compiler, datasets, foriegn, graphics, grDevices, grid, KernSmooth, lattice, MASS, Matrix, methods, mgcv, nlme, nnet, parallel, rpart, spatial, splines, stats, stats4, survival, tcltk, tools, utils
+* [library & require function](https://www.rdocumentation.org/packages/base/versions/3.4.1/topics/library)   [(difference)](https://stackoverflow.com/questions/5595512/what-is-the-difference-between-require-and-library)
+* default (3.1.0 - 2014 portableApps) : base, boot, class, cluster, codetools, compiler, datasets, foriegn, graphics, grDevices, grid, KernSmooth, lattice, MASS, Matrix, methods, mgcv, nlme, nnet, parallel, rpart, spatial, splines, stats, stats4, survival, tcltk, tools, utils
 
-`library(help = splines)` : documentation on package 'splines'
+`library(help = splines)`: documentation on package 'splines'
+
+`library(stats)`: load package stats
+
+`detach("package:devtools", unload=TRUE)` ! unload a package
 
 ## Repositories
 Rgui : choose repositories (CRAN, CRAN extra by default)
@@ -15,6 +20,7 @@ setRepositories()
 * https://cran.r-project.org/
    * https://cran.rstudio.com (CRAN mirror)
    * [CRAN Mirrors](https://cran.r-project.org/mirrors.html)
+* [GitHub CRAN non official](https://github.com/cran)
 
 CRAN mirrot can be selected in Rgui : "Choose Cran Mirror"
 `chooseCRANmirror()`<br>
@@ -39,6 +45,11 @@ ip <- installed.packages(fields = c ("Package", "Version"))
 ip[, c("Package", "Version")]
 ip["graphics", c("Package", "Version")]
 
+ip = installed.packages()[,1-6]
+ip =  as.data.frame(installed.packages()[,c(1,3:6)])
+
+# Default : base and recommanded packages
+ip_R_default <- ip[!is.na(ip$Priority), 1:3, drop=FALSE]
 
 ip = as.data.frame(installed.packages())
 # colnames(ip) to see all available columns
@@ -73,6 +84,13 @@ packageDescription("stats")
 packageDescription("stats", fields = c("Package", "Version"))
 packageDescription("stats", fields = "Version")
 packageDescription("stats", fields = "Version", drop = FALSE)
+
+library(tools)
+# check dependencies are installed (deprecated)
+package_dependencies('Hmisc')
+
+library(devtools)
+package_deps("devtools")
 ```
 
 ### Available Packages (CRAN mirrors)
@@ -88,22 +106,24 @@ my_package_list_depends = ap[my_package_list, c("Version","Depends","Imports","S
 ap <- available.packages()
 ap["ggplot2","Depends"]
 
-new.packages()
+# check available packages in list
+ap = available.packages()
+ap = ap[ap[, "Package"] %in% nip, c(1:5)]
 ```
 
+new.packages()
 
-
-### Install a Packages
-Install in a specific R library (usefull to keep separate default packages from additionnal and also when not having root access / Run as admin)
+### Installing Packages
+Install in a specific R library (usefull to keep separate default packages from additionnal and also when not having root access / Run as admin).
+Default pacakges are under `.Library` -> $R_HOME/library
 * set R_LIBS package to point to the desired location. This will be default location where packages will be installed.
 * add this library to search path : `.libPaths(Sys.getenv('R_LIBS'))`. This can be done at R startup (.Renviron or .Rprofile in home dir).
+* R_LIBS_USER, R_LIBS_SITE (.Library.site)
 
-Depending on install order, dependencies installed will change.
-?? .libPaths() default search under R_LIBS + Install
-   .libPaths( c( .libPaths(), "~/userLibrary") )
-?? R_LIBS_USER, R_LIBS_SITE.
+Note : Depending on install order, dependencies installed will not be the same for a given package.
 
 ```splus
+# install a pacakge under a given lib
 install.packages("ggplot2", lib=Sys.getenv('R_LIBS'))
 library(ggplot2, lib.loc="/data/Rpackages/")
 
@@ -126,33 +146,94 @@ install.packages("rattle", repos="http://rattle.togaware.com", type="source")
 * https://stackoverflow.com/questions/25017195/install-a-local-r-package-with-dependencies-from-cran-mirror
 * https://stackoverflow.com/questions/4090169/elegant-way-to-check-for-missing-packages-and-install-them
 * https://stackoverflow.com/questions/9341635/check-for-installed-packages-before-running-install-packages
+
 ```
-pkgTest <- function(x)
+install_package <- function(x){
+  if (!require(x,character.only = TRUE))
   {
-    if (!require(x,character.only = TRUE))
-    {
-      install.packages(x,dep=TRUE)
-        if(!require(x,character.only = TRUE)) stop("Package not found")
-    }
+    install.packages(x,dep=TRUE)
+    if(!require(x,character.only = TRUE)) stop("Package not found")
   }
+}
 ```
+### Is installed
+Using installed.pacakges()
+```
+p %in% installed.packages()
+```
+
+Using `require()`
+```
+p = "Hmisc"
+if (!require(p, character.only = TRUE)) {print(paste(p, "needs install"))}
+
+if (!require(p, character.only=T, quietly=T)) {
+    install.packages(p)
+    library(p, character.only=T)
+}
+```
+
+
 
 ### Install from source files
+```
 download.packages()
+dir_temp <- tempdir()
+dir.create(dir_temp)
+pkg <- download.packages("testthat", dir_temp, type = "source")
+```
 
+R CMD
+```
 R CMD INSTALL /usr/local/R-pkg/package_1.0-2.tar.gz
 R CMD INSTALL RJSONIO_0.2-3.tar.gz
 R CMD INSTALL --build RJSONIO_0.2-3.tar.gz
+R CMD INSTALL --library="C:/Tools/R/Lib" gWidgetsRGtk2_0.0-84.tar.gz
+```
 
 install.packages(path_to_file, repos = NULL, type="source")
+install.packages("C:/Tools/R/RLibs-3.2.5/latticist_0.9-44.tar.gz", type = 'source')
+all.packages("mypackage.tar.gz", type="source", dependencies=TRUE, repos="http://a.cran.mirror")
 
 install.packages("RJSONIO", repos = "http://www.omegahat.org/R", type="source")
 install.packages("http://cran.r-project.org/src/contrib/Archive/RNetLogo/RNetLogo_0.9-6.tar.gz", repo=NULL, type="source")
 
+https://stackoverflow.com/questions/1474081/how-do-i-install-an-r-package-from-source
+[CRAN archive - Prev Versions](https://cran.r-project.org/src/contrib/Archive/)
+https://support.rstudio.com/hc/en-us/articles/219949047-Installing-older-versions-of-packages
+
+### Install using **devtools**
+```
+library(devtools)
+install_url('https://cran.r-project.org/src/contrib/Archive/latticist/latticist_0.9-44.tar.gz')
+
 library(devtools)
 install_github("twitter/AnomalyDetection")
+install_github("klutometis/roxygen")
+install_github("wch/ggplot2")
 
-https://stackoverflow.com/questions/1474081/how-do-i-install-an-r-package-from-source
+setwd("C:/Tools/R/RLibs-3.2.5")
+install_local("latticist_0.9-44.tar.gz")
+```
+
+A Specific version
+```
+# install version
+library(devtools)
+install_version("ggplot2", version = "0.9.1", repos = "http://cran.us.r-project.org")
+```
+
+Install dependencies (from a pacakge dir)
+```
+setwd("C:/Tools/R/RLibs-3.2.5")
+install_deps(pkg = "latticist")
+
+install_deps(".")  
+install_deps("/path/to/package", dependencies="logical")
+```
+
+### Using Binaries
+As an alternative, binaries can be downloaded from the CRAN but will probably require latest R Version. Just need to download and unzip the library archive under the R library
 
 ### Updgrade R Package
 `update.packages()` : updates all the packages installed with the newest version available in the repositories
