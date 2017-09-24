@@ -53,6 +53,8 @@
    * https://github.com/mages/googleVis
    * https://developers.google.com/chart/interactive/docs/gallery
    * https://www.ted.com/talks/hans_rosling_shows_the_best_stats_you_ve_ever_seen#t-288159
+* [Interactive graphs and charts in R](http://blog.revolutionanalytics.com/2016/06/mapping-in-r.html)
+![graph](http://revolution-computing.typepad.com/.a/6a010534b1db25970b01bb090f3665970d-800wi)
 
 ## Plotly
 * Plotly https://plot.ly/
