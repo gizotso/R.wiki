@@ -19,4 +19,4 @@
 * http://daattali.com/shiny/ggExtra-ggMarginal-demo/
 
 ## mosaic package
-[[https://github.com/gizotso/R/wiki/img/xpnorm1.jpg|alt=xpnorm]]
+[[https://github.com/gizotso/R/blob/master/wiki/img/xpnorm1.jpg|alt=xpnorm]]
