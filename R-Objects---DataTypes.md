@@ -33,6 +33,10 @@ Most simple type of object in R is an **atomic vector** : 1D array storing data 
 | Object Type : `typeof()` or `storage.mode()`| [1] "double"             | [1] "integer"      | [1] "character"            | [1] "logical"             |               |
 | `length()`                                  | [1] 1                    | [1] 1              | [1] 1                      | [1] 1                     | [1] 1         |
 | `nchar()`                                   | [1] 1                    | [1] 1              | [1] 4                      | [1] 5                     | [1] 4         |
+
+
+|                                             | numeric                  | Integer            | character                  | Logical                   | Complex       |
+|---------------------------------------------|------------------------  |--------------------|----------------------------|---------------------------|---------------|
 | Conversion                                  | as.numeric(FALSE) >[1] 0 | as.integer(3)[1] 3 | as.character(12) >[1] "12" | as.logical(0)>[1] FALSE   |               |
 |                                             | as.numeric(TRUE)  >[1] 1 |                    | 1 > "1"                    | as.logical(15) >[1] TRUE  |               |
 |                                             | FALSE > 0                |                    | FALSE > "FALSE"            | as.logical(NA) > [1] NA   |               |
@@ -42,6 +46,9 @@ Most simple type of object in R is an **atomic vector** : 1D array storing data 
 |                                             | TRUE à1                  |                    |                            | "FALSE","F" > FALSE       |               |
 |                                             | "3" à 3                  |                    |                            | "TRUE","T" > TRUE         |               |
 |                                             | "foo" à NA               |                    |                            | Others strings > NA       |               |
+
+
+## Conversion
 
 
 # Matrix
