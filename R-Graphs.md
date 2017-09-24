@@ -19,4 +19,6 @@
 * http://daattali.com/shiny/ggExtra-ggMarginal-demo/
 
 ## mosaic package
+* https://cran.r-project.org/web/packages/mosaic/index.html
+* [Project mosaic : less volume, more creativity](https://cdn.rawgit.com/ProjectMOSAIC/mosaic/27c09830/ExtraDocs/LessVolume-MoreCreativity.html)
 [[https://github.com/gizotso/R/blob/master/wiki/img/xpnorm1.jpg|alt=xpnorm]]
