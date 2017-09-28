@@ -1,5 +1,7 @@
 [![R Project](https://www.r-project.org/Rlogo.png)
 
+Starting R from cmd line (R bin folder added to the %PATH%): `R`, `Rgui`. 
+
 # Getting Help
 * [R documentation](https://www.rdocumentation.org/)
 * [R Language Documentation](https://rdrr.io/r/)
@@ -47,6 +49,10 @@ getwd()
 dir()
 list.files()
 ```
+
+## R datasets
+- `data()` : list available datasets (pacakge datasets)
+- `data(iris)` : load iris data
 
 # R References
 * [R : The R Project for Statistical Computing](https://www.r-project.org/)
