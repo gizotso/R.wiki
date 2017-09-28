@@ -380,18 +380,18 @@ https://stackoverflow.com/questions/24052158/in-r-why-is-matrix-a-class-but-a-ve
 
 
 | ﻿                                   | Vector                       | Array / Matrix(2D)                    | List                       | Data Frame                                         |
-|------------------------------------|------------------------------|---------------------------------------|----------------------------|----------------------------------------------------|
-|                                    | v = c(1, 2, 3)               | M = array(1:6, c(2,3))                | L = list('foo', c(1, 2))   | df = data.frame(x = c(1, 2, 3), y = c(0, 10, NA) ) |
-| Type Checking                      | is.vector()                  | is.matrix(M), is.array(A)             | is.list()                  | is.data.frame()                                    |
-| class()                            | [1] "numeric"                | [1] "matrix"                          | [1] "list"                 | [1] "data.frame"                                   |
-| mode()                             | [1] "numeric"                | [1] "numeric"                         | [1] "list"                 | [1] "list"                                         |
-| typeof()                           | [1] "double"                 | [1] "integer"                         | [1] "list"                 | [1] "list"                                         |
-| length()                           | [1] 3                        | [1] 6                                 | [1] 2                      | [1] 2 #nb cols                                     |
-| nrow()                             | NULL                         | [1] 2                                 | NULL                       | [1] 3 #nb rows                                     |
-| dim()                              | NULL                         | [1] 2 3                               | NULL                       | [1] 3 2 # nrows, ncols                             |
-| dimnames()                         | NULL                         | dimnames(M)                           | NULL                       |                                                    |
-| colnames(A) <=> dimnames(A)[[2]]   | x                            | colnames(M) = paste("y", 1:3, sep="") | x                          | [1] "x" "y"                                        |
-| rownames(A) <=> dimnames(A)[[1]]   | x                            | rownames(M) = c("x1","x2")            | x                          | [1] 1 2 3                                          |
-| names() (unname() to remove names) | names(v) = c('v1','v2','v3') |                                       | names(L) = c('txt', 'val') | names(df) = c('x','y')                             |
-| attributes() list object attributes| $names                       | $dim, $dimnames                       | $names                     | $names, $row.names, $class                         |
-| Conversion                         | as.vector(M)                 | as.matrix(df)                         | as.list()                  | as.dataframe(M)                                    |
+|---------------------------------------|------------------------------|---------------------------------------|----------------------------|----------------------------------------------------|
+|                                       | v = c(1, 2, 3)               | M = array(1:6, c(2,3))                | L = list('foo', c(1, 2))   | df = data.frame(x = c(1, 2, 3), y = c(0, 10, NA) ) |
+| Type Checking                         | is.vector()                  | is.matrix(M), is.array(A)             | is.list()                  | is.data.frame()                                    |
+| `class()`                             | [1] "numeric"                | [1] "matrix"                          | [1] "list"                 | [1] "data.frame"                                   |
+| `mode()`                              | [1] "numeric"                | [1] "numeric"                         | [1] "list"                 | [1] "list"                                         |
+| `typeof()`                            | [1] "double"                 | [1] "integer"                         | [1] "list"                 | [1] "list"                                         |
+| `length()`                            | [1] 3                        | [1] 6                                 | [1] 2                      | [1] 2 #nb cols                                     |
+| `nrow()`                              | NULL                         | [1] 2                                 | NULL                       | [1] 3 #nb rows                                     |
+| `dim()`                               | NULL                         | [1] 2 3                               | NULL                       | [1] 3 2 # nrows, ncols                             |
+| `dimnames()`                          | NULL                         | dimnames(M)                           | NULL                       |                                                    |
+| `colnames(A)` ⇔ `dimnames(A)[[2]]`    | x                            | colnames(M) = paste("y", 1:3, sep="") | x                          | [1] "x" "y"                                        |
+| `rownames(A)` ⇔ `dimnames(A)[[1]]`    | x                            | rownames(M) = c("x1","x2")            | x                          | [1] 1 2 3                                          |
+| `names()` (unname() to remove names)  | names(v) = c('v1','v2','v3') |                                       | names(L) = c('txt', 'val') | names(df) = c('x','y')                             |
+| `attributes()`: list object attributes| $names                       | $dim, $dimnames                       | $names                     | $names, $row.names, $class                         |
+| Conversion                           | as.vector(M)                 | as.matrix(df)                         | as.list()                  | as.dataframe(M)                                    |
