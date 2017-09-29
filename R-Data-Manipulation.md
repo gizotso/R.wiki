@@ -20,25 +20,24 @@ v['e4']
 4
 ```
 ## Logical Indexing
-v>2
-[1] FALSE FALSE  TRUE  TRUE  TRUE
+`v>2`
+> `[1] FALSE FALSE  TRUE  TRUE  TRUE`
 
-v[v>2]
-[1] 3 4 5
+`v[v>2]`
+> `[1] 3 4 5`
 
-v[v %% 2 == 0]
-[1] 2 4
+`v[v %% 2 == 0]`
+> `[1] 2 4`
 
-v[c(TRUE, FALSE)]
-#recycling
-[1] 1 3 5
+`v[c(TRUE, FALSE)]`: recycling
+> `[1] 1 3 5`
 
 ## Indexing
-which(v>2)
-[1] 3 4 5
+`which(v>2)`
+> `[1] 3 4 5`
 
-v[which(v>2)]
-[1] 3 4 5
+`v[which(v>2)]`
+> `[1] 3 4 5`
 
 # Data Frame
 data.frame(id=c(1,2,3,NA)
