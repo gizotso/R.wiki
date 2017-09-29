@@ -13,7 +13,7 @@
 `v = 1:5`
 > `[1] 1 2 3 4 5`
 
-### accessing element
+### accessing elements
 `v[2]`:  2nd elt
 > `[1] 2`
 
@@ -28,6 +28,12 @@ names(v) = paste('e',1:5,sep="")
 v['e4']
 4
 ```
+
+```
+v = c(i=1, j=2)
+v[1]  <=> v['j']
+```
+
 ## Logical Indexing
 `v>2`
 > `[1] FALSE FALSE  TRUE  TRUE  TRUE`
