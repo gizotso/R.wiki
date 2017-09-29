@@ -116,3 +116,83 @@ class(f)  #[1] "formula"
 mode(f)   #[1] "call"
 typeof(f) #[1] "language"
 ```
+
+# Function
+* class: expression
+* mode: expression
+* typeof: closure
+
+```R
+CV <- function(x) { 
+   sd(x)/mean(x) 
+}
+
+CV(c(1,2,3))
+```
+
+# Calls
+* class : call
+* mode : call
+* typeof : language
+* is.call()
+
+http://adv-r.had.co.nz/Expressions.html#calls  
+
+```R
+cl  = call("round", 10.5)
+eval(cl)    ## 10
+
+enquote(cl) ## quote(round(10.5))
+```
+
+```R
+x = 10.5
+cl = call("round", x)        ## round(10.5)
+cl = call("round", quote(x)) ## round(x)
+enquote(cl)                  ## quote(round(x))
+```
+
+```R
+f <- round #class:"function"
+(g <- as.call(list(f, quote(A))))  ##.Primitive("round")(10.5)
+eval(g)
+```
+
+```
+x <- quote(read.csv("important.csv", row.names = FALSE))
+x #read.csv("important.csv", row.names = FALSE)
+  # class:call, mode:call, typeof:language
+
+
+x[[1]] #read.csv
+x[[2]] #[1] "important.csv"
+x$row.names #[1] FALSE
+x[[3]] #[1] FALSE
+
+eval(x)
+```
+
+To create a new call from its components, you can use call() or as.call(). The first argument to call() is a string which gives a function name. The other arguments are expressions that represent the arguments of the call.
+```
+x = call(":", 1, 10)
+# class:call, mode:call, typeof:language
+#1:10
+class(x) #[1] "call"
+eval(x)
+#[1]  1  2  3  4  5  6  7  8  9 10
+```
+
+```
+call("mean", quote(1:10), na.rm = TRUE)
+```
+
+```
+z <- quote(y <- x * 10)
+z #(mode:call, class:"<-", typeof:language)
+#y <- x * 10
+# quote() returns an expression: an object that represents an action that can be performed by R.
+ast(y <- x * 10)
+
+x=5
+deparse(eval(z)) #[1] "50"
+```
