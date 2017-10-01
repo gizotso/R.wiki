@@ -7,7 +7,8 @@ write.table(x, file = "", append = FALSE, quote = TRUE, sep = " ",
 
 write(x, file="data.txt")
 
-
+write.table()
+write.table(x, file = "foo.csv", sep = ",", col.names = NA, qmethod = "double")
 
 # Using .Rdata
 - `save(x, y, z, file="xyz.RData") #option ascii=TRUE` : saves specified datasets to a datafile .Rdata.

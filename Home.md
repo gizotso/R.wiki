@@ -63,10 +63,28 @@ rm(cor)
 
 # R Session
 ## R Workspace (R session image -> .RData / .rda)
-```
-ls() #list objects in your workspace / search path
-history() #R commands history
 
+`ls()`: #list objects in the workspace / search path
+```
+name <- "Carmen"; n1 <- 10; n2 <- 100; m <- 0.5
+ls(pat = "ˆm")
+ls.str() # display details of in memory objects
+> ls.str()
+# m :  num 0.5
+# name :  chr "Carmen"
+lsf.str() # functions in memory
+
+# rm(): remove an object
+rm(a)
+rm(a, b, c)
+rm(list=ls()) # remove all workspace objects from memory
+```
+
+`history()`: R commands history
+
+
+save & load workspace image
+```
 load("T:\\SW Dev\\R project\\statsTeachR\\introR_21_1.0\\introR\\source\\labs\\.RData")      
 save.image("c:\\users\\family\\Desktop\\wk_img.RData")
 # <=> save(list=ls(all=TRUE), file="c:\\...\wk_img.RData")

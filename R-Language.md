@@ -1,8 +1,9 @@
 # Operators
 -	+, -, *, /
--	^ : puissance
--	%%: modulo
--	%/% : division entire
+-	^ : puissance. ex: 2^3
+- factorial(): factorial function. factorial(4) > [1] 24
+-	%%: modulo. 7%%3 > [1] 1
+-	%/% : division entire. 7%/%3 > [1] 2
 -	<, >, <=, >=, ==, !=
 -	! x: NON logique
 -	X & y : logical AND
@@ -66,6 +67,7 @@ max(x[which(is.na(x)==FALSE)])
 
 - lengh(x): nb of elements of x
 - sum(x), prod(x)
+   - prod(x^2), prod(1:10)
 - min(x), max(x)
 - range(x): c(min(x), max(x))
 - **which**
@@ -81,10 +83,14 @@ max(x[which(is.na(x)==FALSE)])
 - rank(x): x's elements Rank. >`[1] 2 3 4 1 7 7 6 5`
 
 ## Numeric Functions
+- abs(x)
+- sqrt(x)
 - round(x, n): round x elements with n digits
    - round(c(pi, exp(1), 2.999), 2) = [1] 3.14 2.72 3.00
 - log(x) => log(x, base=exp(1)): **ln** natural logarithm (has the number e (≈ 2.718) as its base.
 - log10(x) => log(x, 10): common logarithm
+- exp(x)
+
 
 http://www.statmethods.net/management/functions.html
 

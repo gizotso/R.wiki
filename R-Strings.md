@@ -1,17 +1,26 @@
 # Strings : vector with mode character
+as.character(), is.character()
+
+special strings : `letters`, `LETTERS`
 
 ## Concatenate
 - `cat`: concatenate and print
 - `paste` : concatenate vectors after converting to character
 
 ```
-c('foo', 'bar')             ##[1] "foo" "bar"
-paste('foo', 'bar')         ##[1] "foo bar"
-paste0('foo', 'bar')        ##[1] "foobar"
-paste('foo', 'bar', sep='') ##[1] "foobar"
+c('North', 'Face')             ##[1] "North" "bar"
+paste('North', 'Face')         ##[1] "North Face"
+paste0('North', 'Face')        ##[1] "NorthFace"
+paste('North', 'Face', sep='') ##[1] "NorthFace"
+
+> s = c('North', 'Face')
+[1] "North" "Face"
+> paste(x, collapse='-')
+[1] "North-Face"
 
 paste("Today is", date())  ##[1] "Today is Wed Sep 13 20:40:11 2017"
 ```
+
 ```
 paste('file',c(1:5), sep='_')
 [1] "file_1" "file_2" "file_3" "file_4" "file_5"
@@ -57,7 +66,7 @@ print(paste("Current working dir: ", wd))
 [1] "Current working dir:  C:/Users/family/Documents
 ```
 
-## Split
+## Split: strsplit()
 ```
 strsplit("foo, bar",", ") # returns a list
 
@@ -69,6 +78,20 @@ unlist(strsplit("foo, bar",", "))
 [1] "foo" "bar"
 ```
 
+```
+strsplit("a.b.c", "[.]") #returns a list
+	# [[1]]
+	# [1] "a" "b" "c"
+unlist(strsplit("a.b.c", "[.]")) ##[1] "a" "b" "c"
+
+txt = " blue
+red
+x"
+## [1] " blue\nred\nx"
+unlist(strsplit(txt, "[\n]"))
+##[1] " blue" "red"   "x"
+```
+
 ## Substring
 ```
 substring('hello world', 7, 11) # start pos, <end pos>
@@ -78,7 +101,13 @@ substring('hello world', 7, 11) # start pos, <end pos>
 ```
 substring('hello world',1, 1:3) # vectorial substring
 [1] "h"   "he"  "hel"
+
+substring("hello",2,3)         ##[1] "el"
+substring("Hello",1:3,3)       ##[1] "Hel" "el"  "l"
+s=substring("Hello", 1:5, 1:5) ##[1] "H" "e" "l" "l" "o"   s[2] -> [1] "e"
 ```
+
+
 ## Substitutions
 Substitutions : sub et gsub (global: all occurences)
 ```
@@ -100,6 +129,29 @@ gsub('un',1,s)
 ### Regular expressions
 - http://www.regular-expressions.info/rlanguage.html  
 
+## escape char \
+```
+cit <- "She said: \"Double quotes can be included in R’s strings.\""
+## [1] "She said: \"Double quotes can be included in R’s strings.\""
+cat(cit, "\n")
+## She said: "Double quotes can be included in R’s strings."
+
+cit <- 'Double quotes " delimitate R\'s strings.'  
+## [1] "Double quotes \" delimitate R's strings."
+cat(cit)                                           
+## Double quotes " delimitate R's strings.
+
+
+```
 
 # Quoting
 - http://www.inside-r.org/r-doc/base/quote
+```
+# quote(expr) quote simply returns its argument. The argument is not evaluated and can be any R expression
+x = 2
+quote(x+2)           ## x + 2        mode:"call"
+deparse(quote(x+2))  ## [1] "x + 2"
+
+e = quote(`foo bar`) ##`foo bar`     mode:"name"
+deparse(e)          ##[1] "foo bar"
+```
