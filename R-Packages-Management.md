@@ -4,6 +4,7 @@
 * https://www.r-bloggers.com/installing-r-packages/
 * [Search Path for package (libPaths)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/libPaths.html)
 * [library & require function](https://www.rdocumentation.org/packages/base/versions/3.4.1/topics/library)   [(difference)](https://stackoverflow.com/questions/5595512/what-is-the-difference-between-require-and-library)
+* `search()`:  list of attached packages
 * default (3.1.0 - 2014 portableApps) : base, boot, class, cluster, codetools, compiler, datasets, foriegn, graphics, grDevices, grid, KernSmooth, lattice, MASS, Matrix, methods, mgcv, nlme, nnet, parallel, rpart, spatial, splines, stats, stats4, survival, tcltk, tools, utils
 
 `library(help = splines)`: documentation on package 'splines'

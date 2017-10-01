@@ -17,8 +17,10 @@ eval(exp1) ## [1] 0.5749019
 exp1 <- expression(x^2)
 <=> parse(text = 'x^2')
 
-eval(x) # 4 (with x = 2
+eval(x) # 4 (with x = 2)
+```
 
+```R
 # D() derivees partielles
 D(exp1, "y") ## [1] 0
 D(exp1, "x") ## 2 * x (class:call)
@@ -28,6 +30,13 @@ eval(d_exp1_x) # 4
 
 deparse(exp1) # deparse turns unevaluated expressions into character strings.
 [1] "expression(x^2)"
+```
+```R
+length(ex3 <- expression(u, v, 1+ 0:9)) # 3
+ex3[3] ## expression(1 + 0:9)
+mode(ex3 [3])   # expression
+mode(ex3[[3]])  # call  ex3[[3]] > 1 + 0:9
+rm(ex3)
 ```
 
 ## parse, deparse
@@ -63,7 +72,7 @@ eval(express)
 
 # Call:
 #   lm(formula = resp ~ expl, data = Data)
-# 
+#
 # Coefficients:
 #   (Intercept)        explB  
 # -0.3551       0.7100  
@@ -71,7 +80,7 @@ eval(express)
  # deparse: contraire de parse...
 deparse(express)
 "expression(lm(resp ~ expl, data = Data))"
- 
+
 
 # substitute: substitue les éléments d'une expression par leur valeur
 expr <- substitute(paste("lm(", v1, "~", v2, ", data =", v3, ")")
@@ -93,7 +102,7 @@ eval(expr_chaine)
 
 # Call:
 #   lm(formula = resp ~ expl, data = Data)
-# 
+#
 # Coefficients:
 #   (Intercept)        explB  
 # -0.3551       0.7100  
@@ -123,8 +132,8 @@ typeof(f) #[1] "language"
 * typeof: closure
 
 ```R
-CV <- function(x) { 
-   sd(x)/mean(x) 
+CV <- function(x) {
+   sd(x)/mean(x)
 }
 
 CV(c(1,2,3))

@@ -22,17 +22,19 @@ http://rpy.sourceforge.net/rpy2/doc-2.1/html/robjects.html
 
 * [Data Structures in R](http://venus.ifca.unican.es/Rintro/dataStruct.html)
 ![Data structures](https://github.com/gizotso/R/blob/master/wiki/img/RdataStructures.png?raw=true)
+https://www.pinterest.fr/pin/540713498989659750/
+
 
 * [Programming with R - Data Types and Structures](https://swcarpentry.github.io/r-novice-inflammation/13-supp-data-structures/)
 * http://www.statmethods.net/input/datatypes.html  
-* http://adv-r.had.co.nz/Data-structures.html
+* [Advanced R by Hadley Wickham - Data Structures](http://adv-r.had.co.nz/Data-structures.html)
 * https://ramnathv.github.io/pycon2014-r/learn/structures.html
 * http://fr.slideshare.net/TomsJAragn/understanding-r-for-epidemiologists
 * http://stats.stackexchange.com/questions/3212/mode-class-and-type-of-r-objects
 
 # Vectors
-**Vector** : 1D array storing data elements of **same mode** (numeric, complex, logical, character or raw).
-Single number 33 or strings "toto" are still vectors of length 1. There are no more basic types.
+**Vector**: 1D array storing data elements of **same mode** (numeric, complex, logical, character or raw).
+Single number 33 or strings "toto" are still vectors of length 1. There are no more basic types in R which explains we call them atomic vectors.
 
 R has 6 basic ('**atomic**') vector types :
 
@@ -193,6 +195,7 @@ attr(,"levels")
 
 # Arrays
 Matrix: 2D-Array storing data of **same mode**.
+Matrix are simply a Cector with a Dimension added to it.
 `matrix(data = NA, nrow = 1, ncol = 1, byrow = FALSE, dimnames = NULL)`
 
 byrow=FALSE indicates that the matrix should be filled by columns (the default)
@@ -257,6 +260,10 @@ dim(M) = NULL
 ```
 
 # Lists
+**List**: ordered collection of objects of possibly different types. (elements of mixed data types - Heterogeneous data structure)
+Lists are also referred to as *recursive vectors* as a list can contain other lists.
+
+
 ```splus
 L = list('foo', c(1, 2))
 > L
@@ -304,6 +311,10 @@ L = list(id=123, color='red')
 ```
 
 # Data Frames
+*Data Frame*: 2D-Array where different columns can store data from **different mode**.
+Data frame is a special List which elements are vectors of equal length.
+
+
 ```splus
 df = data.frame( x = c(1, 2, 3)
                 ,y = c(0, 10, NA)

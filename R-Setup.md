@@ -1,7 +1,15 @@
 # R Setup
 
-`print(version)` : R version (release, os, ...) <br>
+`print(version)` : R version (release, os, ...). `R.version`<br>
 `print(sessionInfo())`  : R session info, confirm attached packages
+
+`options()`
+
+`memory.size()`, `memory.limit()`, `memory.limit(size=2000) # 2000MB`
+`object.size()`, `memory.profile()`
+
+`Sys.setlocale()`:   linguistic and encoding options
+`Sys.setenv(LANGUAGE='en')`
 
 
 ```

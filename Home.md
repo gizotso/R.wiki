@@ -1,28 +1,72 @@
-[![R Project](https://www.r-project.org/Rlogo.png)
+![R Project](https://www.r-project.org/Rlogo.png)
 
-Starting R from cmd line (R bin folder added to the %PATH%): `R`, `Rgui`. 
+Starting R from cmd line (R bin folder added to the %PATH%): `R`, `Rgui`.
 
-# Getting Help
+`q()` : quit. `q("no")` to quit without saving.
+
+# Help !
+* [R Project Getting Help page](https://www.r-project.org/help.html)
 * [R documentation](https://www.rdocumentation.org/)
 * [R Language Documentation](https://rdrr.io/r/)
 * [R Open (Microsoft](https://mran.microsoft.com/packages/)
-```
-ls() : list objects in the search path
-help.start() : start the help
-history() :
-q() : quit
-?ls : display help on a function
-help("*") : display help on arithmetic operator
-help("bs", try.all.packages = TRUE)
-getwd() : Get working directory
-setwd("C:/data") : Set the working dir
 
-apropos("topic") #names of all objects in the search list matching the regexp "topic")
-str(a) # display the internal structure of an R object
+* `help.start()`: start the help (entry points to Manuals, Reference, Miscellaneous Material, ...)
+* Package Documentation: `help(package = "datasets")`
+* `demo()`: package demos "graphics", "colors". `demo(package = .packages(all.available = TRUE)` to list all demos available.
+* **?** = `help()`: `?plot`, `help(plot)`, `help("plot")` display help on object.
+   - `?*` help on arithmetic opertaor, `?NA`, `?log`, ...
+   - `help("bs", try.all.packages = TRUE)`
+   - `help("bs", package = "splines")`
+   * `example()`: run example from an online help topic (that is valid entry in the online help. `?colnames` -> `example("colnames")`
+* **??** = `help.search()`: search for help in all installed packages. `??xyplot`
+   * use help.search("xyplot", rebuild = TRUE) to refresh help DB (useful when new packages have been installed)
+* str(a) # display the internal structure of an R object
+* `system.file()`: Finds the full file names of files in package
+   * system.file("examples", package="shiny") [1] "T:/PortableApps/R/R_lib_32/shiny/examples"
+
+## Help! : apropos(), find() to find object by (partial) name
+`apropos()` and `find()` search objects in the loaded packages matching expression.
+
+
+```R
+apropos("GLM")` # objects with name containg GLM
+[1] "glm"           "glm.control"   "glm.fit"       "predict.glm"  
+[5] "residuals.glm" "summary.glm"
+
+> apropos("^cor", ignore.case='TRUE') # objects beginning with cor
+[1] "cor"      "cor.test"
+
+# the R 1-2-letter things
+apropos("^..?$")
+
+# the R 8-and-more letter things
+apropos("^.{8,}$")
+table(nchar(apropos("^.{8,}$")))
 ```
+
+`find()` returns packages where objects of a given name can be found
+```R
+find("plot")
+[1] "package:graphics"
+
+find("^plot", simple.words = FALSE)
+[1] "package:stats"    "package:graphics"
+
+cor <- 1:3
+find("cor")
+[1] ".GlobalEnv"    "package:stats"
+
+find("cor", numeric = TRUE)                     # package position in search path (search())
+find("cor", numeric = FALSE, mode = "function")  # [1] "package:stats"
+rm(cor)
+```
+
 # R Session
 ## R Workspace (R session image -> .RData / .rda)
 ```
+ls() #list objects in your workspace / search path
+history() #R commands history
+
 load("T:\\SW Dev\\R project\\statsTeachR\\introR_21_1.0\\introR\\source\\labs\\.RData")      
 save.image("c:\\users\\family\\Desktop\\wk_img.RData")
 # <=> save(list=ls(all=TRUE), file="c:\\...\wk_img.RData")
@@ -31,8 +75,12 @@ save.image(file="~/Logiciels/R/test.rda")
 load("~/Logiciels/R/test.rda")
 ```
 
+-https://en.wikibooks.org/wiki/R_Programming/Manage_your_workspace
+
 ## Working Dir
-`getwd()` : Get Working Dir
+-`getwd()`: Get Working Dir
+-`setwd("C:/data")`: Set the working dir
+
 
 ```
 setwd("T:/SW Dev/R project/statsTeachR/introR_21_1.0")

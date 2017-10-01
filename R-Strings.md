@@ -1,10 +1,16 @@
 # Strings : vector with mode character
 
 ## Concatenate
+- `cat`: concatenate and print
+- `paste` : concatenate vectors after converting to character
+
 ```
 c('foo', 'bar')             ##[1] "foo" "bar"
+paste('foo', 'bar')         ##[1] "foo bar"
 paste0('foo', 'bar')        ##[1] "foobar"
 paste('foo', 'bar', sep='') ##[1] "foobar"
+
+paste("Today is", date())  ##[1] "Today is Wed Sep 13 20:40:11 2017"
 ```
 ```
 paste('file',c(1:5), sep='_')
@@ -29,6 +35,28 @@ iteration=  4
 cat('iteration= ', i, '\n')
 iteration=  4
 ```
+
+```
+wd=getwd()
+cat("Current working dir: ", wd)
+```
+
+## Print
+- `print`:
+- `sprintf`: C-style formatting function
+- `message`: same formatting that Error/Warning message
+
+```
+sprintf("Current working dir: %s", wd)
+[1] "Current working dir: C:/Users/family/Documents"
+
+cat(sprintf("Current working dir: %s\n", wd))
+Current working dir: C:/Users/family/Documents
+
+print(paste("Current working dir: ", wd))
+[1] "Current working dir:  C:/Users/family/Documents
+```
+
 ## Split
 ```
 strsplit("foo, bar",", ") # returns a list

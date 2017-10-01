@@ -90,14 +90,14 @@ pp <- scan("ex.data", skip = 1, quiet = TRUE, what = 0)
 unlink("ex.data") # tidy up (remove file)
 ```
 
-Inline usage
-`x = scan(text = "1 2 3")`
-
+Inline usage: `x = scan(text = "1 2 3")`
 ```
 Read 3 items
 > x
 [1] 1 2 3
 ```
+
+keyboard input (Esc to finsih): `x = scan()`
 
 ## Readlines
 ```
@@ -105,6 +105,9 @@ Read 3 items
 a <- readLines(file.path(R.home("doc"), "AUTHORS"))[-(1:8)]
 a <- a[(0:2)-length(a)]
 (a <- sub(" .*","", a))
+
+## keyboard input
+size <- readline("How many digits do you want to display? ")
 ```
 
 # Database
