@@ -2,7 +2,9 @@
 as.character(), is.character()
 
 - `str = "North Face"`: [1] "North Face"
-- `str = c("tic", "tac")`: [1] "tic" "tac"
+- `str = c("tic", "tac toe 3D")`: [1] "tic" "tac toe 3D"
+   - `length(str)`: nb elements ## [1] 2
+	 -`nchar(str)`: nb char in each string ## [1]  3 10
 
 
 Special char vectors : `letters`, `LETTERS`

@@ -82,6 +82,15 @@ rm(list=ls()) # remove all workspace objects from memory
 
 `history()`: R commands history
 
+```
+a <- rnorm(10^7)
+object.size(a)                     ##80000024 bytes
+print(object.size(a),units="b")    ##80000024 bytes
+print(object.size(a),units="Kb")   ##78125 Kb
+print(object.size(a),units="Mb")   ##76.3 Mb
+print(object.size(a),units="Gb")   ##0.1 Gb
+print(object.size(a),units="auto") ##76.3 Mb
+```
 
 save & load workspace image
 ```
@@ -117,8 +126,11 @@ list.files()
 ```
 
 ## R datasets
-- `data()` : list available datasets (pacakge datasets)
+- `data()` : list datasets from loaded packages
+- `data(package="datasets")` # lists all the datasets in the "datasets" package
 - `data(iris)` : load iris data
+   - `?iris` # Help for the "iris" Datasets
+   - `str(iris)` # structure
 
 ## R Utils
 `system()` gives access to the system (DOS or unix)
@@ -149,13 +161,13 @@ text <- readLines("http://en.wikibooks.org/wiki/R_Programming/Text_Processing")
 Performances. (see also microbenchmark package [adv-r Performance](http://adv-r.had.co.nz/Performance.html))
 ```R
 system.time(x<-rnorm(10^6))
-   # user  system elapsed 
-   # 0.11    0.00    0.11 
+   # user  system elapsed
+   # 0.11    0.00    0.11
 
 debut <- proc.time()
 x <- rnorm(10^6)
 proc.time()-debut   
-   # user  system elapsed 
+   # user  system elapsed
    # 0.11    0.00    0.10
 ```
 

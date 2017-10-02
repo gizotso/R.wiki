@@ -13,12 +13,12 @@ http://rpy.sourceforge.net/rpy2/doc-2.1/html/robjects.html
 
 - `str(object)`: object **str**ucture summary
 - `dput(object)`: Writes an ASCII text representation of an R object
--  `typeof(object)`: R internal object "type" (or storage mode)
+-  `typeof(object)`: R internal object "type". ~storage.mode()
    - `mode(object)`: object "type" in the sense of Becker, Chambers & Wilks (1988))
    - `storage.mode`: storage mode of an object  in the sense of Becker et al. (1988). (often same than mode)
 - `class(object)`: R is object oriented, everything is an object. class() returns the names of the classes from which the object inherits.
 - `View(object)` : opens object viewer
-- `edit(object)` : opens object editor
+- `edit(object)` : opens object editor (<=> data.entry(obj))
 
 * [Data Structures in R](http://venus.ifca.unican.es/Rintro/dataStruct.html)
 ![Data structures](https://github.com/gizotso/R/blob/master/wiki/img/RdataStructures.png?raw=true)
@@ -33,7 +33,7 @@ https://www.pinterest.fr/pin/540713498989659750/
 * http://stats.stackexchange.com/questions/3212/mode-class-and-type-of-r-objects
 
 # Vectors
-**Vector**: 1D array storing data elements of **same mode** (numeric, complex, logical, character or raw).
+**Vector**: 1-D array storing data elements of **same mode** (numeric, complex, logical, character or raw).
 Single number 33 or strings "toto" are still vectors of length 1. There are no more basic types in R which explains we call them atomic vectors.
 
 R has 6 basic ('**atomic**') vector types :
@@ -50,16 +50,30 @@ R has 6 basic ('**atomic**') vector types :
 
 
 ```splus
+v = 28.4   # mode(v) = [1] "numeric", typeof(v) = [1] "double"
+i = 4L     # typeof(i) = [1] "integer"
+s = "abc"  # mode(s) = [1] "character"
+b = TRUE   # mode(b) = [1] "logical"
+
 v = c(1, 2, 3)
-#  [1] 1 2 3
+##  [1] 1 2 3
+length(v)
+## [1] 3
 
 names(v) = c('v1','v2','v3')
 > v
 v1 v2 v3
  1  2  3
+```
+
+Constructors
+```R
+v = character(4) ##[1] "" "" "" ""
+v = logical(2)    ##[1] FALSE FALSE
 
 v = numeric(3)
 v = vector(mode="numeric", 3)
+v = vector("numeric", 3)
 #  [1] 0 0 0
 
 i = 1:3 #typeof(i): integer
@@ -93,7 +107,6 @@ ip = installed.packages()[,c(1,3:4)]
 rownames(ip) = NULL
 ```
 
- Special values : `NA` (empty), `Inf` (infinite), `NULL`
 
 |                                             | numeric                  | Integer            | character                  | Logical                   | Complex       |
 |---------------------------------------------|------------------------  |--------------------|----------------------------|---------------------------|---------------|
@@ -109,14 +122,21 @@ rownames(ip) = NULL
 | `nchar()`                                   | [1] 1                    | [1] 1              | [1] 4                      | [1] 5                     | [1] 4         |
 
 
+## Special values
+ Special values : `NA` (empty), `Inf` (infinite), `NULL`
 
 
 ## Vector Conversion
-### to numeric: `as.numeric(expr)`
+### to numeric
+`as.numeric(expr)`
+
 - `FALSE`-> 0
 - `TRUE`-> 1
 - `"3"`-> 3
 - `"foo"`-> NA
+
+implicit Conversion
+- 5 + TRUE -> 6
 
 ### to integer: `as.integer(expr)`
 - `3.14`-> 3
@@ -125,6 +145,10 @@ rownames(ip) = NULL
 - `12` -> "12"                   
 - `FALSE` -> "FALSE"           
 - `NA` -> NA                   
+
+**coercicion**
+v <- c(1, 2, 3, 4, "Pi")
+## [1] "1"  "2"  "3"  "4"  "Pi"
 
 ### to logical: `as.logical(expr)`
 - `0` -> FALSE
@@ -135,6 +159,7 @@ rownames(ip) = NULL
 - Others strings -> NA     
 
 ### Vectore to Array:
+adding a dimension attribute to a vector will change object's class to matrix.
 ```
 v = c(1,2,3,4)
 # set de la dim
@@ -143,59 +168,116 @@ dim(v) <- c(2,2)
         [,1] [,2]
 [1,]    1    3
 [2,]    2    4
+
+> class(v)
+## [1] "matrix"
 ```
 
 ## Factor/Ordered (Vector)
 Factors are special vectors to handle categorical data.
-A factor includes values of associated categorical variable but also different levels allowed
+A factor includes values of associated categorical variable but also different levels allowed.
+Ordered inherits from factor.
 
+```R
+factor(x, levels = sort(unique(x), na.last = TRUE)
+        , labels = levels, exclude = NA, ordered = is.ordered(x))
+```
+- `class`: factor
+- `typeof`: integer
+- `mode`: numeric
+- `levels()`: get levels attribute. <=> attributes(f)$levels
 
-
-```splus
+```R
 gender <- factor(c("male", "female", "female", "male"))
-> gender
-[1] male   female female male  
-Levels: female male
+
+## [1] male   female female male  
+## Levels: female male
 ```
 
-- class: factor
-- mode: numeric
-- typeof: integer
+```R
+of = ordered(4:1)
+## [1] 4 3 2 1
+## Levels: 1 < 2 < 3 < 4
 
-```splus
-> attributes(gender)
-$levels
-[1] "female" "male"  
-
-$class
-[1] "factor"
-
-> levels(gender)
-[1] "female" "male"
+class(of)
+## [1] "ordered" "factor"
 ```
 
-```splus
+```R
+attributes(gender)
+## $levels
+## [1] "female" "male"  
+##
+## $class
+## [1] "factor"
+
+levels(gender)
+## [1] "female" "male"
+```
+
+```R
 x = c(0, 1, 0, 1, 0)
-#0 -> Non, 1-> Oui
-> factor(x, levels=c(0,1), labels=c('Non','Oui') )
-[1] Non Oui Non Oui Non
-Levels: Non Oui
+# 0 -> Non, 1-> Oui
+
+factor(x, levels=c(0,1), labels=c('Non','Oui') )
+## [1] Non Oui Non Oui Non
+## Levels: Non Oui
 ```
+
+```R
+factor(1:3)
+factor(1:3, labels=c("A", "B", "C"))
+## [1] A B C  Levels: A B C
+
+factor(1:3, levels=1:5)
+## [1] 1 2 3  Levels: 1 2 3 4 5
+
+f = factor(c(2, 4), levels=2:5)
+levels(f) ## [1] "2" "3" "4" "5"						  
+as.numeric(f) #[1] 1 2
+```
+
+```R
+f = factor(substring("hello", 1:5, 1:5), levels = letters)
+## [1] h e l l o
+## Levels: a b c d e f g h i j k l m n o p q r s t u v w x y z
+as.integer(f)  
+## [1]  8 5 12 1
+
+factor(f) #<=> f[, drop = TRUE]
+## [1] h e l l o
+## Levels: e h l o
+```
+
 ### Conversion
 ```splus
-> unclass(gender)
-[1] 2 1 1 2
-attr(,"levels")
-[1] "female" "male"
+g = unclass(gender)
+## [1] 2 1 1 2
+## attr(,"levels")
+## [1] "female" "male"
+
+attributes(g) <- NULL
+g
+## [1] 2 1 1 2
 ```
 
 - `as.character(gender)`: [1] "male"   "female" "female" "male"
 - `as.numeric(gender)`: [1] 2 1 1 2
 
+Conversion of numeric factor : preserving numeric value Tip:
+```
+as.numeric(factor(c(1,3)))
+## [1] 1 2
+as.numeric(as.character(factor(c(1,3))))
+## [1] 1 3
+```
 
 # Arrays
-Matrix: 2D-Array storing data of **same mode**.
-Matrix are simply a Cector with a Dimension added to it.
+Array: n-D Array storing data of  **same mode**. n>2, Class: array
+Matrix: 2-D Array storing data of **same mode**. Class: matrix
+Matrix are simply a Vector with a Dimension added to it. (But a vector is not a one-col or one-row matrix)
+
+
 `matrix(data = NA, nrow = 1, ncol = 1, byrow = FALSE, dimnames = NULL)`
 
 byrow=FALSE indicates that the matrix should be filled by columns (the default)
@@ -314,6 +396,9 @@ L = list(id=123, color='red')
 *Data Frame*: 2D-Array where different columns can store data from **different mode**.
 Data frame is a special List which elements are vectors of equal length.
 
+* dim(df) = nrow() x ncol()
+* ncol(df) = length(df)
+* nrow(df)
 
 ```splus
 df = data.frame( x = c(1, 2, 3)
