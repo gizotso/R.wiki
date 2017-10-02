@@ -1,4 +1,4 @@
-source("Mybirds.R")
+`source("Mybirds.R")`
 
 Si l’utilisateur veut que ses fonctions soient chargées au démarrage de R, il peut les enregistrer dans un workspace .RData qui sera chargé en mémoire s’il est localisé dans le répertoire de travail de démarrage.
 Une autre possibilité est de configurer le fichier ‘.Rprofile’ ou ‘Rprofile’ (voir ?Startup pour les
@@ -7,11 +7,12 @@ au manuel “Writing R Extensions”)
 
 # Running R from the Cmd line
 ## R -e
-R -e install.packages(c("package1", "package2")) # install to default location. 
-R -e print('hello')
+`R -e install.packages(c("package1", "package2"))` # install to default location. 
+
+`R -e print('hello')`
 
 ## R <
-R < scriptName.R --no-save  
+`R < scriptName.R --no-save`  
 
 ## R CMD BATCH (deprecated)
 `R CMD BATCH your_r_script.R`
@@ -42,4 +43,6 @@ Making R scripts executable : http://www.r-datacollection.com/blog/Making-R-file
 # Source all R files from one folder dynamically
 - http://stackoverflow.com/questions/10291520/reading-all-scripts-and-data-files-from-multiple-folders
 - http://stackoverflow.com/questions/26045478/source-r-scripts-in-different-folders
--  http://adv-r.had.co.nz/Data-structures.html
+- http://adv-r.had.co.nz/Data-structures.html
+
+see also devtools or other util packages
