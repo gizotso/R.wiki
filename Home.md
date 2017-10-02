@@ -120,6 +120,45 @@ list.files()
 - `data()` : list available datasets (pacakge datasets)
 - `data(iris)` : load iris data
 
+## R Utils
+`system()` gives access to the system (DOS or unix)
+```R
+system("convert W:/toto.ps W:/toto.png") # converts toto.ps to toto.png
+system("D:/Stata10/stata.exe do D:/pgm.do", wait = F) # opens Stata and run pgm.do
+system("pdflatex.exe -shell-escape file.tex") # runs pdflatex
+system("open file.pdf") # opens the pdf
+system("open M:/.../doc/*.pdf") # opens all the pdf in a directory
+```
+
+File mgmt
+* file.info("taille.txt")
+* file.edit(),  file.show()
+* file.remove(dir(path="directoryname", pattern="*.log"))
+
+```
+Sys.sleep(5)
+
+browseURL("http://en.wikibooks.org/wiki/R_Programming")
+
+# For example, we download "http://en.wikibooks.org/wiki/R_Programming/Text_Processing" on our Desktop
+download.file(url="http://en.wikibooks.org/wiki/R_Programming/Text_Processing", destfile= "~/Desktop/test_processing.html")
+# You can also read it into R using readLines()
+text <- readLines("http://en.wikibooks.org/wiki/R_Programming/Text_Processing")
+```
+
+Performances. (see also microbenchmark package [adv-r Performance](http://adv-r.had.co.nz/Performance.html))
+```R
+system.time(x<-rnorm(10^6))
+   # user  system elapsed 
+   # 0.11    0.00    0.11 
+
+debut <- proc.time()
+x <- rnorm(10^6)
+proc.time()-debut   
+   # user  system elapsed 
+   # 0.11    0.00    0.10
+```
+
 # R References
 * [R : The R Project for Statistical Computing](https://www.r-project.org/)
 * [CRAN : The Comprehensive R Archive Network](http://cran.r-project.org/)
