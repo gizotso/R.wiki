@@ -9,7 +9,7 @@
 - http://adv-r.had.co.nz/Subsetting.html
 - https://rhandbook.wordpress.com/tag/slicing-and-dicing-of-data-frame/
 
-## Vector
+# Vector
 `v = 1:5`
 > `[1] 1 2 3 4 5`
 
@@ -61,10 +61,44 @@ x[-1] # remove first elt
 
 
 ## Operations
+### Arithmetical Operations (warning with vector length / recycling)
 `1 + 1:5`
 > `[1] 2 3 4 5 6`
 
-vector multiplication
+```
+x = 1:6 ##[1] 1 2 3 4 5 6  [int]
+y = x-3 ##[1] 1 2 3 4 5 6  [num]
+z = 2*y/3 ##[1] -1.3333333 -0.6666667  0.0000000  0.6666667  1.3333333  2.0000000  [num]
+t = sqrt(abs(z)^3)
+sqrt(x)
+
+##nteger divide (modulo) operation
+x%%2 ##[1] 1 0 1 0 1 0
+
+x = 1:4; y = rep(1,4); z=5:6
+x+1 ##[1] 2 3 4 5 scalar addition
+x+y ##[1] 2 3 4 5
+x+z ##[1] 6 8 8 10  #z has been recycled to match length
+z=5:7 ## length is 3
+x+z ##[1]  6  8 10  9
+	# Warning message:
+	# In x + z : longer object length is not a multiple of shorter object length
+```
+
+
+### Logical Operations (<, >, <=, >=, ==, !=)
+```R
+x=1:6
+y=c(1,4,2,5,4,3)
+x < y ## [1] FALSE  TRUE FALSE  TRUE FALSE FALSE
+
+# x & y intersection
+(x<=3) & (y>3)
+# x|y union
+(x<=3) | (y>3)
+```
+
+### vector multiplication
 ```
 outer(1:5, 1:2)
      [,1] [,2]
