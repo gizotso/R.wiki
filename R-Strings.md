@@ -1,7 +1,16 @@
 # Strings : vector with mode character
 as.character(), is.character()
 
-special strings : `letters`, `LETTERS`
+- `str = "North Face"`: [1] "North Face"
+- `str = c("tic", "tac")`: [1] "tic" "tac"
+
+
+Special char vectors : `letters`, `LETTERS`
+```R
+> letters
+[1] "a" "b" "c" "d" "e" ... "y" "z"
+```
+
 
 ## Concatenate
 - `cat`: concatenate and print
@@ -19,11 +28,18 @@ paste('North', 'Face', sep='') ##[1] "NorthFace"
 [1] "North-Face"
 
 paste("Today is", date())  ##[1] "Today is Wed Sep 13 20:40:11 2017"
+
+paste(1:12) # same as as.character(1:12)
 ```
 
 ```
 paste('file',c(1:5), sep='_')
 [1] "file_1" "file_2" "file_3" "file_4" "file_5"
+```
+
+```R
+y = paste("y", 1:5, sep="")
+[1] "y1" "y2" "y3" "y4" "y5"
 ```
 
 ```
