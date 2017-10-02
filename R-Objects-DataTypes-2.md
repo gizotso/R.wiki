@@ -205,3 +205,17 @@ ast(y <- x * 10)
 x=5
 deparse(eval(z)) #[1] "50"
 ```
+
+# Environment
+```R
+> environment()
+<environment: R_GlobalEnv>
+```
+
+```
+e1 <- new.env() ##<environment: 0x05e9ddcc>
+e1$a <- 10
+e1$b <- 20
+as.list(e1)
+```
+
