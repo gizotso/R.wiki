@@ -164,12 +164,18 @@ cat(cit)
 
 # Quoting
 - http://www.inside-r.org/r-doc/base/quote
+
+quote(expr) quote simply returns its argument. The argument is not evaluated and can be any R expression
 ```
-# quote(expr) quote simply returns its argument. The argument is not evaluated and can be any R expression
 x = 2
 quote(x+2)           ## x + 2        mode:"call"
 deparse(quote(x+2))  ## [1] "x + 2"
 
-e = quote(`foo bar`) ##`foo bar`     mode:"name"
-deparse(e)          ##[1] "foo bar"
+e = quote(`foo bar`)         ## `foo bar`    mode:"name"
+deparse(e)                   ## [1] "foo bar"
+deparse(e, control = "all")  ## [1] "quote(foo bar)"
+
+e = quote(`foo bar` + 1)     ## `foo bar` + 1     mode:"call"
+deparse(e)                   ## [1] "foo bar + 1"
+deparse(e, control = "all")  ## [1] "quote(foo bar)"
 ```

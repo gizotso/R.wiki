@@ -64,7 +64,11 @@ rm(cor)
 # R Session
 ## R Workspace (R session image -> .RData / .rda)
 
-`ls()`: #list objects in the workspace / search path
+- `ls()`: list objects in the workspace / search path
+- `ls.str(pat="data_")`: list objects with their structures
+- `attach()`: Attach set of R Objects to Search Path
+
+
 ```
 name <- "Carmen"; n1 <- 10; n2 <- 100; m <- 0.5
 ls(pat = "ˆm")

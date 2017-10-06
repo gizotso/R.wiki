@@ -39,7 +39,46 @@ mode(ex3[[3]])  # call  ex3[[3]] > 1 + 0:9
 rm(ex3)
 ```
 
+`substitute(expr, env)`: returns the parse tree for the (unevaluated) expression expr, substituting any variables bound in env.
+
+```
+substitute(expression(a + b), list(a = 1))
+s.e = substitute(expression(a + b), list(a = 1))    
+## expression(1 + b)
+# class:"call"  mode:"call"  typeof:"language"
+
+s.s = substitute( a + b, list(a = 1))   
+## 1 + b                
+# class:"call"  mode:"call"  typeof:"language"
+
+e.s.e = eval(s.e)
+## expression(1 + b)
+c(mode(e.s.e), typeof(e.s.e))  
+## "expression", "expression"
+```
+
 ## parse, deparse
+- parse returns the parsed but unevaluated expressions in a list.
+- deparse turns unevaluated expressions into character strings.
+
+### parse
+```
+cat("x <- c(1, 4)\n  x ^ 3 -10 ; outer(1:7, 5:9)\n", file = "xyz.Rdmped")
+
+# parse 3 statements from the file "xyz.Rdmped"
+> parse(file = "xyz.Rdmped", n = 3)
+## expression(x <- c(1, 4), x ^ 3 -10, outer(1:7, 5:9))
+
+unlink("xyz.Rdmped")
+```
+
+### deparse
+```
+deparse(args(lm), width = 500)
+[1] "function (formula, data, subset, weights, na.action, method = \"qr\", model = TRUE, x = FALSE, y = FALSE, qr = TRUE, singular.ok = TRUE, contrasts = NULL, offset, ...) "
+[2] "NULL"  
+```
+
 ```
 foo = function(x) {
   cat('input arg is',deparse(substitute(x)), '=' , x)
@@ -80,8 +119,9 @@ eval(express)
  # deparse: contraire de parse...
 deparse(express)
 "expression(lm(resp ~ expl, data = Data))"
+```
 
-
+```
 # substitute: substitue les éléments d'une expression par leur valeur
 expr <- substitute(paste("lm(", v1, "~", v2, ", data =", v3, ")")
                    ,list(v1 = "resp", v2 = "expl", v3 = "Data"))
@@ -218,4 +258,3 @@ e1$a <- 10
 e1$b <- 20
 as.list(e1)
 ```
-

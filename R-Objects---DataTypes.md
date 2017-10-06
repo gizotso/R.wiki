@@ -123,7 +123,7 @@ rownames(ip) = NULL
 
 
 ## Special Values
-- Constants: pi, letters, LETTERS, month.abb, month.name 
+- Constants: pi, letters, LETTERS, month.abb, month.name
 - `NA` (*N*ot *A*vailable: missing value / empty)
    - x = NA
    - is.na(x)
@@ -133,6 +133,11 @@ rownames(ip) = NULL
    - `is.nan(x)`   
 - `NULL`
 
+```R
+getOption("digits") ## 7 is default
+options(digits = 4)
+pi
+```
 
 ```R
 is.na(NA) ## [1] TRUE
@@ -165,6 +170,33 @@ Warning with NA
 x <- c(1,2,3,4,5,6,NA,8,9,10)
 mean(x) ##[1] NA
 mean(x, na.rm = TRUE) ##[1] 5.33
+```
+
+## Vector Constructors
+x<-1:10  ## x [1]  1  2  3  4  5  6  7  8  9 10
+```
+x <- -3:4    ## [1] -3 -2 -1  0  1  2  3  4
+x <- 5:3     ## [1] 5 4 3
+x <- 1:10-1  ## <=> (1:10)-1 = [1] 0 1 2 3 4 5 6 7 8 9
+```
+
+Seq and sequenced
+```
+seq(1, 2, 0.25)             ##[1] 1.00 1.25 1.50 1.75 2.00
+seq(length=9, from=1, to=5) ##[1] 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+```
+
+```
+sequence(2:4)    ##[1] 1 2 1 2 3 1 2 3 4
+sequence(c(2,4)) ##idem
+```
+
+Repetitions: `rep(x, n)`: x is repeated n times
+```
+rep(1,   10)     ##[1] 1 1 1 1 1 1 1 1 1 1
+rep(1:3, 2)      ##[1] 1 2 3 1 2 3
+rep(1:3, 1:3)    ##[1] 1 2 2 3 3 3
+x<-1:5; rep(x,3) ## [1] 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5
 ```
 
 ## Vector Conversion
@@ -298,6 +330,34 @@ factor(f) #<=> f[, drop = TRUE]
 ## Levels: e h l o
 ```
 
+## Factor Constructors
+- `gl(k, n)` : Generate Levels (k : #levels/class of factor n)
+
+```
+f = gl(3, 5)
+## [1] 1 1 1 1 1 2 2 2 2 2 3 3 3 3 3
+## Levels: 1 2 3
+```
+
+```
+s = gl(2, 4, label=c("M", "F"))
+## [1] M M M M F F F F
+## Levels: M F
+```
+
+10 alternating 1s and 2s
+```
+f = gl(2, 1, 10)
+## [1] 1 2 1 2 1 2 1 2 1 2
+## Levels: 1 2
+```
+
+alternating pairs of 1s and 2s
+```
+f = gl(2, 2, 10)
+## [1] 1 1 2 2 1 1 2 2 1 1
+```
+
 ### Conversion
 ```splus
 g = unclass(gender)
@@ -359,6 +419,7 @@ byrow=FALSE indicates that the matrix should be filled by columns (the default)
 
 * dim(M) = nrow(M) x ncol(M)
 * length(M): nb elements
+* dimnnames(M): list(colnames, rownames)
 
 ```
 M = array(1:6, c(2,3)) # by default fill by column
@@ -370,7 +431,7 @@ M = matrix(1:6, 2,3)
 [1,]    1    3    5
 [2,]    2    4    6
 
-colnames(M) = paste("y", 1:3, sep="") # <=> c("y1","y2","y3")
+colnames(M) = paste("y", 1:3, sep="") # <=> c("y1", "y2", "y3")
 rownames(M) = c("x1", "x2")
 > M
     y1 y2 y3
@@ -378,13 +439,39 @@ x1  1  3  5
 x2  2  4  6
 
 > dimnames(M)
-[[1]]
-[1] "x1" "x2"
+## [[1]]
+## [1] "x1" "x2"
+##
+## [[2]]
+## [1] "y1" "y2" "y3"
 
-[[2]]
-[1] "y1" "y2" "y3"
+> M[, 2]
+> M[, "y2"]
+## [1] 3 4
 ```
 
+Sub-Matrix of 1 column: ` drop=FALSE` prevents casting to a vector
+```
+ M[, 2, drop=FALSE]
+##      [,1]
+## [1,]    3
+## [2,]    4
+```
+
+
+
+```
+m1 = matrix(2, nr = 1, nc = 2)
+m2 = matrix(2, nr = 2, nc = 2)
+##      [,1] [,2]
+## [1,]    2    2
+## [2,]    2    2
+
+cbind(m1, m2) # concat cols
+rbind(m1, m2) # concat rows
+```
+
+### Matrix Constructors
 ```splus
 M = cbind(1:5, rnorm(5))
 colnames(M) = c("i", "norm")
@@ -395,7 +482,20 @@ colnames(M) = c("i", "norm")
 [3,] 3 -0.50847283
 [4,] 4 -0.08884656
 [5,] 5  0.29271269
+```
 
+```splus
+# rbind(x,y) matrice combinant par lignes les éléments x et y
+M <- rbind(1:5, seq(2, 10, by=2))
+rownames(M) = c("x1","x2")
+> M
+##    [,1] [,2] [,3] [,4] [,5]
+## x1    1    2    3    4    5
+## x2    2    4    6    8   10
+```
+
+
+```splus
 M = diag(3)
 
 M = diag(1:3)
@@ -404,7 +504,17 @@ M = diag(1:3)
 [1,]    1    0    0
 [2,]    0    2    0
 [3,]    0    0    3
+
+diag(Z) = 2 #replace values on the diag
 ```
+
+```splus
+> diag(3, nr = 2, nc = 3)
+##      [,1] [,2] [,3]
+## [1,]    3    0    0
+## [2,]    0    3    0
+```
+
 ## Array: Accessing elements
 M = matrix(1:6, ncol=3)
 - `M[i, j]`: element at row i, col j
@@ -444,6 +554,7 @@ as.matrix( data.frame(x=(1:4), n=10) )
 Lists are also referred to as *recursive vectors* as a list can contain other lists. Lists indexing is not like that of vectors & matrix.
 
 
+
 ```splus
 L = list('foo', c(1, 2))
 > L
@@ -452,6 +563,8 @@ L = list('foo', c(1, 2))
 
 [[2]]
 [1] 1 2
+
+names(L) <- c('txt', 'val')
 ```
 
 Constructor
@@ -465,25 +578,35 @@ $val
 [1] 1 2
 ```
 
-Accessing List elements
+```splus
+x = 1:4; y = 7:9
+L = list(x, y);
 
-`L$txt` or `L[[1]]` : [1] "foo"
+address <- list("Larry Pace", "102 San Mateo Dr.", "Anderson", "SC", 29625)
+lst <- list(numbers = c(1, 2), logical = TRUE, strings = c("a", "b", "c"))
+```
 
-`L[1]`
+## Accessing List elements
+
+`L[1]`: Sub-List (still a list)
 > $txt <br>
 [1] "foo"
 
+- `L$val` or `L["val"]` or `L[[2]]` : 2nd element of the list >[1] 1 2
+- `L$val[2]` or `L[[2]][2]` : 2nd element of the 2nd list element >[1] 2
+
 ## Conversion: List to Vector
-`unlist()` : Returns a Vector (of same mode) with named elements. Names can be removed using `names(v)=NULL`
+`unlist()` : Returns a Vector (of same mode) with named elements. Names can be removed using `names(v)=NULL` or `unname()`.
 
 ```splus
 L = list(txt = 'foo', val = c(1,2))
 > unlist(L)
-txt  val1  val2
-"foo"   "1"   "2"
+## txt  val1  val2
+## "foo"   "1"   "2"
 
+>unlist(unname(L))
+## [1] "foo" "1"   "2"
 ```
-
 
 ## Conversion: List to Matrix
 ```splus
@@ -496,13 +619,27 @@ L = list(id=123, color='red')
 # Data Frames
 *Data Frame*: 2D-Array where different columns can store data from **different mode**.
 Data frame is a special List which elements are vectors of equal length.
+`df = data.frame()`: Data Frame with 0 columns and 0 rows.
 
 * dim(df) = nrow() x ncol()
 * ncol(df) = length(df)
 * nrow(df)
-* colnames(v): colname attribute is created by default
+* colnames(df) = names(df): colname attribute is created by default
+* rownames(df)
+* str(df)
 
 ```splus
+df = data.frame(1,2,3)
+> df
+  X1 X2 X3
+1  1  2  3
+
+names(df) = c("x","y","z")
+<=> data.frame(x=1, y=2, z=3)
+```
+
+```splus
+# data frame from vectors
 df = data.frame( x = c(1, 2, 3)
                 ,y = c(0, 10, NA)
                )
@@ -511,13 +648,17 @@ df = data.frame( x = c(1, 2, 3)
 1 1  0
 2 2 10
 3 3 NA
+```
 
-#nb obs for col x
+```splus
+# nb obs for col x
 > length(df$x)
 [1] 3
-#nb NA for col y
+
+#  nb NA for col y
 > sum(is.na(df$y))
 [1] 1
+
 #nb not NA for col y
 > sum(!is.na(df$y))
 [1] 1
@@ -527,10 +668,67 @@ df = data.frame( x = c(1, 2, 3)
 1    1    1
 ```
 
-sum(is.na(df$y)) [1] 1 #nb NA for col y
-sum(!is.na(df$y)) [1] 1 #nb not NA for col y
+```splus
+# data frame from vectors of different length (repetition happens)
+x <- 1:4; n <- 10;
+df = data.frame(x, n)
+> df
+##   x  n
+## 1 1 10
+## 2 2 10
+## 3 3 10
+## 4 4 10
 
-# Conversion DataFrame to Vector
+# rename 2nd col into y
+colnames(df)[2] = "y"  
+```
+
+```
+L3 <- LETTERS[1:3]  ##[1] "A" "B" "C"
+df <- data.frame(x = 1, y = 1:5, fac = sample(L3, 5, replace = TRUE))
+> df
+##   x y fac
+## 1 1 1   A
+## 2 1 2   A
+## 3 1 3   C
+## 4 1 4   C
+## 5 1 5   B
+```
+
+## Data Frame Constructors
+data frame from the editor
+```
+Min_Wage <- data.frame(Year = numeric(), Value = numeric())
+Min_Wage <- edit(Min_Wage)
+```
+
+`expand.grid()` : créer un data.frame avec toutes les combinaisons des vecteurs ou facteurs donnés comme arguments
+
+```
+expand.grid(h=c(60,80), w=c(100, 300), sex=c("M", "F"))
+##    h   w sex
+## 1 60 100   M
+## 2 80 100   M
+## 3 60 300   M
+## 4 80 300   M
+## 5 60 100   F
+## 6 80 100   F
+## 7 60 300   F
+## 8 80 300   F
+```
+
+## Accessing data
+- `df$y` : column named y (<=> `df[, "y"]` or `df[, 2])`, returns a **vector**
+   - ##[1] 10 10 10 10
+- `df["y"]`: returns a data.frame.
+
+access cols by name
+df[c("x1","x2")]
+df[,c(1,2)]
+subset(df, select=c(1,2))
+
+
+## Conversion DataFrame to Vector
 ```splus
 > as.matrix(df)
      x  y
@@ -539,31 +737,24 @@ sum(!is.na(df$y)) [1] 1 #nb not NA for col y
 [3,] 3 NA
 ```
 
-# Special Values
-
-
-
-
-
-
 # R objects and Classes
 https://www.programiz.com/r-programming/object-class-introduction
 http://docs.renjin.org/en/latest/library/moving-data-between-java-and-r-code.html
 https://stackoverflow.com/questions/24052158/in-r-why-is-matrix-a-class-but-a-vector-is-not
 
 `NULL`: NULL
-`symbol`: a variable name
-`pairlist`: a pairlist object (mainly internal)
+`symbol`: a variable name (mode: "name")
+`pairlist`: a pairlist object (similar to list, mainly internal)
 `closure`: a function
 `environment`: an environment
 `promise`: an object used to implement lazy evaluation
-`language`: an R language construct
-`special`: an internal function that does not evaluate its arguments
-`builtin`: an internal function that evaluates its arguments
+`language`: an R language construct (mode: "(" or "call")
+`special`: an internal function that does not evaluate its arguments (mode: "function")
+`builtin`: an internal function that evaluates its arguments (mode: "function")
 `char`: a ‘scalar’ string object (internal only) ***
 `logical`: a vector containing logical values
-`integer`: a vector containing integer values
-`double`: a vector containing real values
+`integer`: a vector containing integer values (mode: "numeric")
+`double`: a vector containing real values (mode: "numeric")
 `complex`: a vector containing complex values
 `character`: a vector containing character values
 `...`: the special variable length argument ***
@@ -576,7 +767,7 @@ https://stackoverflow.com/questions/24052158/in-r-why-is-matrix-a-class-but-a-ve
 `raw`: a vector containing bytes
 `S4`: an S4 object which is not a simple object
 
-
+Modes have the same set of names as types (see typeof) except listed mode above.
 
 | ﻿                                   | Vector                       | Array / Matrix(2D)                    | List                       | Data Frame                                         |
 |---------------------------------------|------------------------------|---------------------------------------|----------------------------|----------------------------------------------------|
