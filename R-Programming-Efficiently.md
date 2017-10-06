@@ -1,5 +1,13 @@
 # R i works best with vector processing, not loops !
 
+R supports iteration through vectors, but not through nonvector sets. We have to use indirect (but still convenient) means of
+accomplishing such looping. The lapply() function and the get() functions, for example, make this possible.
+
+Loops in R are generally slow. iterators may be more efficient than loops. See this entry in the Revolution Computing Blogs
+http://blog.revolution-computing.com/2009/07/counting-with-iterators.html
+> moved to http://blog.revolutionanalytics.com/2009/07/counting-with-iterators.html
+
+
 http://www.magesblog.com/2012/01/say-it-in-r-with-by-apply-and-friends.html
 https://www.r-bloggers.com/how-to-go-parallel-in-r-basics-tips/
 Performance, vetorized loops

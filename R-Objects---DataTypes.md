@@ -122,9 +122,50 @@ rownames(ip) = NULL
 | `nchar()`                                   | [1] 1                    | [1] 1              | [1] 4                      | [1] 5                     | [1] 4         |
 
 
-## Special values
- Special values : `NA` (empty), `Inf` (infinite), `NULL`
+## Special Values
+- Constants: pi, letters, LETTERS, month.abb, month.name 
+- `NA` (*N*ot *A*vailable: missing value / empty)
+   - x = NA
+   - is.na(x)
+- `Inf` (infinite): Infinite. ex: -5/0 ## [1] -Inf
+   - `is.infinite(x)`, `is.finite(x)`
+- `NaN`: Not A Number. ex: 1/0 -1/0 ## [1] NaN
+   - `is.nan(x)`   
+- `NULL`
 
+
+```R
+is.na(NA) ## [1] TRUE
+NA == 1   ## NA
+NA == NA  ## NA
+
+anyNA(x) ## any NA value found TRUE-FALSE
+na.omit(df) ## remove rows with missing values (for any var)
+
+df <- data.frame(x = c(1, 2, 3), y = c(0, 10, NA))
+##   x  y
+## 1 1  0
+## 2 2 10
+## 3 3 NA
+na.omit(df)
+##   x  y
+## 1 1  0
+## 2 2 10
+```
+
+Remove NA from a Vector
+```R
+x = c(1,2,NA,4)
+x[!is.na(x)]
+which(is.na(x)) # [1] 3
+```
+
+Warning with NA
+```R
+x <- c(1,2,3,4,5,6,NA,8,9,10)
+mean(x) ##[1] NA
+mean(x, na.rm = TRUE) ##[1] 5.33
+```
 
 ## Vector Conversion
 ### to numeric
@@ -162,16 +203,24 @@ v <- c(1, 2, 3, 4, "Pi")
 adding a dimension attribute to a vector will change object's class to matrix.
 ```
 v = c(1,2,3,4)
+dim(v)
+## null
+
 # set de la dim
 dim(v) <- c(2,2)
-> v
-        [,1] [,2]
-[1,]    1    3
-[2,]    2    4
+v
+##         [,1] [,2]
+## [2,]    2    4
+## [1,]    1    3
 
-> class(v)
+attributes(v)
+## $dim
+
+class(v)
 ## [1] "matrix"
 ```
+
+This is equivalent to more simply `v = matrix(v, 2, 2)`
 
 ## Factor/Ordered (Vector)
 Factors are special vectors to handle categorical data.
@@ -277,14 +326,44 @@ Array: n-D Array storing data of  **same mode**. n>2, Class: array
 Matrix: 2-D Array storing data of **same mode**. Class: matrix
 Matrix are simply a Vector with a Dimension added to it. (But a vector is not a one-col or one-row matrix)
 
+## Array
+`A = array(1:8, dim = c(2, 2, 2))`: 3D array
 
-`matrix(data = NA, nrow = 1, ncol = 1, byrow = FALSE, dimnames = NULL)`
+```R
+> A
+, , 1
+
+     [,1] [,2]
+[1,]    1    3
+[2,]    2    4
+
+, , 2
+
+     [,1] [,2]
+[1,]    5    7
+[2,]    6    8
+```
+```
+dimnames(A) <- list(c("a", "b"), c("c", "d"), c("e", "f"))
+A[,,"e"]
+```
+
+## Matrix (2-D Array)
+`matrix(data = 1, nrow = 1, ncol = 1, byrow = FALSE, dimnames = NULL)` <=> `matrix(1)`
+```
+      [,1]
+[1,]     1
+```
 
 byrow=FALSE indicates that the matrix should be filled by columns (the default)
 
+* dim(M) = nrow(M) x ncol(M)
+* length(M): nb elements
+
 ```
-M = array(1:6, c(2,3))
+M = array(1:6, c(2,3)) # by default fill by column
 M = matrix(1:6, ncol=3)
+M = matrix(data=1:6, nr=2, nc=3)
 M = matrix(1:6, 2,3)
 > M
         [,1] [,2] [,3]
@@ -326,14 +405,30 @@ M = diag(1:3)
 [2,]    0    2    0
 [3,]    0    0    3
 ```
+## Array: Accessing elements
+M = matrix(1:6, ncol=3)
+- `M[i, j]`: element at row i, col j
+- `M[, j]`: col j
+- `M[i, ]`: row i
+- `M[5]`: 5th element
+- `M[,c(1,3)]` columns 1 and 3
+- `M["rname", ]` row named "rname"
+- `M[, "name"]` column named "name"
 
-## Conversion: Array to Vector
-```splus
+## Conversion: Matrix/Array to Vector
+```R
 M = diag(3)
 > as.vector(M)
-[1] 1 0 0 0 1 0 0 0 1
+## [1] 1 0 0 0 1 0 0 0
+```
 
-# changing dimension
+```R
+c(M)
+## [1] 1 0 0 0 1 0 0 0 1
+```
+
+```R
+# Removing dimension attribute casts matrix to vector
 > dim(M)
 [1] 3 3
 dim(M) = NULL
@@ -341,9 +436,12 @@ dim(M) = NULL
 [1] 1 0 0 0 1 0 0 0 1
 ```
 
+## Conversion: Matrix/Array to DataFrame
+as.matrix( data.frame(x=(1:4), n=10) )
+
 # Lists
 **List**: ordered collection of objects of possibly different types. (elements of mixed data types - Heterogeneous data structure)
-Lists are also referred to as *recursive vectors* as a list can contain other lists.
+Lists are also referred to as *recursive vectors* as a list can contain other lists. Lists indexing is not like that of vectors & matrix.
 
 
 ```splus
@@ -376,14 +474,17 @@ Accessing List elements
 [1] "foo"
 
 ## Conversion: List to Vector
-`unlist()` : Returns a Vector (of same mode)
+`unlist()` : Returns a Vector (of same mode) with named elements. Names can be removed using `names(v)=NULL`
 
 ```splus
 L = list(txt = 'foo', val = c(1,2))
 > unlist(L)
 txt  val1  val2
 "foo"   "1"   "2"
+
 ```
+
+
 ## Conversion: List to Matrix
 ```splus
 L = list(id=123, color='red')
@@ -399,6 +500,7 @@ Data frame is a special List which elements are vectors of equal length.
 * dim(df) = nrow() x ncol()
 * ncol(df) = length(df)
 * nrow(df)
+* colnames(v): colname attribute is created by default
 
 ```splus
 df = data.frame( x = c(1, 2, 3)
@@ -437,6 +539,7 @@ sum(!is.na(df$y)) [1] 1 #nb not NA for col y
 [3,] 3 NA
 ```
 
+# Special Values
 
 
 

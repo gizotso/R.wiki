@@ -1,7 +1,7 @@
 # Data Manipulation in R
 - Acessing elements : Selector, Index/Logical Index, Subsetting, Slicing&Dicing
 - Modify elements
-- **Recycling** : sequenced over in construction
+- **Recycling** : sequenced over in construction ex: `array(1:2, c(2,4))`
 - Operations / Transformations
 
 - https://www.programiz.com/r-programming/vector
@@ -114,5 +114,3 @@ data.frame(id=c(1,2,3,NA)
           ,char=c('a','b','c','d'))
 
 subset()
-
-A = array(1:3, c(2,4)) # recycle 1:3 3 times"
