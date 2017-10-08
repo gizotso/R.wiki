@@ -49,7 +49,7 @@ R has 6 basic ('**atomic**') vector types :
 
 
 
-```splus
+```R
 v = 28.4   # mode(v) = [1] "numeric", typeof(v) = [1] "double"
 i = 4L     # typeof(i) = [1] "integer"
 s = "abc"  # mode(s) = [1] "character"
@@ -77,13 +77,13 @@ v = vector("numeric", 3)
 #  [1] 0 0 0
 
 i = 1:3 #typeof(i): integer
-#  [1] 1 2 3
+##  [1] 1 2 3
 
 rep(1, 5)
-#  [1] 1 1 1 1 1
+## [1] 1 1 1 1 1
 
 seq(1, 5, .5)
-#   [1] 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+##  [1] 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
 ```
 
 ```
@@ -198,6 +198,15 @@ rep(1:3, 2)      ##[1] 1 2 3 1 2 3
 rep(1:3, 1:3)    ##[1] 1 2 2 3 3 3
 x<-1:5; rep(x,3) ## [1] 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5
 ```
+
+## Vectors: Accessing elements
+- `x[i]`
+- `x[c(2,4,10)]`
+- `x[1:10]`
+
+## Vectors: MOdify elements
+- `x[1]<-0`: replace first vector element's value by 0
+- `x[-1:-5]`: removes elements 1-5
 
 ## Vector Conversion
 ### to numeric
@@ -524,6 +533,11 @@ M = matrix(1:6, ncol=3)
 - `M[,c(1,3)]` columns 1 and 3
 - `M["rname", ]` row named "rname"
 - `M[, "name"]` column named "name"
+
+## Array: Modify elements
+- `M[-1, ]`: removes first line
+- `M[, -2]`: removes 2nd column
+
 
 ## Conversion: Matrix/Array to Vector
 ```R

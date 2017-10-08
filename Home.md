@@ -136,6 +136,18 @@ list.files()
    - `?iris` # Help for the "iris" Datasets
    - `str(iris)` # structure
 
+## R Programming
+- `page(lm)`: opens a new editor window and prints the code of the function in this editor.
+- `trCopy()`: function in the TinnR package to copy the code of the function. Then you just have to paste it in a text editor to have a look at it.
+- `args(round)`: display function's arguments
+- Debug : `debug(f)`, `undebug(f)`, `debugonce()`, `isdebugged(f)`
+- `traceback()`
+- `browser()`: Debug > by inserting this function in the code you will be able to inspect objects, traceback, and run step by step.
+   - `trace("myfunc", browser, at = 4)`: add the browser() function within your func at line 4. `untrace()` to remove it.
+   - `trace()` can also be used to trace a function call. ex: `trace(sum); hist(stats::rnorm(100))` will trace each call to sum. `untrace(sum)`.
+- `options(error = recover)`, `recover()`.  browse directly on any of the currently active function calls. options(error = NULL)
+
+
 ## R Utils
 `system()` gives access to the system (DOS or unix)
 ```R

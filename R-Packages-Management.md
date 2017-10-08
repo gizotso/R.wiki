@@ -13,6 +13,11 @@
 
 `detach("package:devtools", unload=TRUE)` ! unload a package
 
+
+When you install a package, and both the global environment (that is, your workspace or current R session),
+and the installed package, have a function with the same name, R will ?mask? the function and use the function
+in the highest-level environment.
+
 ## Repositories
 Rgui : choose repositories (CRAN, CRAN extra by default)
 setRepositories()

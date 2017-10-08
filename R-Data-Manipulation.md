@@ -17,10 +17,10 @@
 `v[2]`:  2nd elt
 > `[1] 2`
 
-`v[ c(1,3) ]`: 1st a,d 3rd elements
+`v[ c(1,3) ]`: 1st and 3rd elements
 > [1] 1 3
 
-`v[(2:3)]` : [1] 2 3
+`v[(2:3)]`: [1] 2 3
 
 ### accessing named elements
 ```
@@ -41,11 +41,24 @@ v[1]  <=> v['j']
 `v[v>2]`
 > `[1] 3 4 5`
 
+`v[v>2] <- 0`: right assignment
+> `[1] 1 2 0 0 0`
+
+
 `v[v %% 2 == 0]`
 > `[1] 2 4`
 
 `v[c(TRUE, FALSE)]`: **recycling** happens here
 > `[1] 1 3 5`
+
+```R
+x = runif(10) #10 numbers between 0 and 1
+x[x<.5]
+
+x = rpois(40, lambda=5) # poisson random numbers
+# select pair integers
+x[x %% 2 == 0]
+```
 
 ## Indexing
 `which(v>2)`
@@ -99,6 +112,22 @@ x < y ## [1] FALSE  TRUE FALSE  TRUE FALSE FALSE
 ```
 
 ### vector multiplication
+```R
+x = c(1,2,3,4)
+x%*%x
+##       [,1]
+## [1,]   30
+```
+Outer multiplication
+```R
+x%o%x # outer(x, x)
+     [,1] [,2] [,3] [,4]
+[1,]    1    2    3    4
+[2,]    2    4    6    8
+[3,]    3    6    9   12
+[4,]    4    8   12   16
+```
+
 ```
 outer(1:5, 1:2)
      [,1] [,2]
@@ -107,6 +136,42 @@ outer(1:5, 1:2)
 [3,]    3    6
 [4,]    4    8
 [5,]    5   10
+```
+
+### Matrix Operations
+- `t(M)`: transpose matrix
+
+```R
+m1 = matrix(1, nr = 2, nc = 2)
+m2 = matrix(1:4, nr = 2, nc = 2)
+
+m1%*%m2 #matrix multiplicaton
+m1*m2   #row to row multiplication
+```
+
+- `solve(X)`:  matrice inverse
+```R
+X =  matrix(c(2,2,3,1,7,4,5,5,5), ncol=3)
+##      [,1] [,2] [,3]
+## [1,]    2    1    5
+## [2,]    2    7    5
+## [3,]    3    4    5
+
+X_1 = solve(x)
+X%*%X_1
+##      [,1] [,2] [,3]
+## [1,]    1    0    0
+## [2,]    0    1    0
+## [3,]    0    0    1  
+```
+- `qr()`: décomposition
+- `eigen()`:  calcul des valeurs et vecteurs propres
+- `svd()`:  décomposition en valeurs singulières.
+
+Note : inv(matrice)
+```
+[a b] ^-1 = 1/detA * [ d -b]
+[c d]                [-c  a]
 ```
 
 # Data Frame

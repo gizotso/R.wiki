@@ -1,18 +1,31 @@
-# Operators
+# R Operators
+## Assignment Operators
+- `<-`, `<<-`, `=`: leftward assignment
+   - `x <- c(1,2,3)`
+   - `(x = 1)`: with parenthesis around expression result is displayed
+   - in previous R releases, _ was supported as assignment operator
+- `->`, `->>`: rightward assignment
+
+## Arithmetic Operators
 -	+, -, *, /
 -	^ : puissance. ex: 2^3
 - factorial(): factorial function. factorial(4) > [1] 24
 -	%%: modulo. 7%%3 > [1] 1
 -	%/% : division entire. 7%/%3 > [1] 2
+
+## Logical Operators
 -	<, >, <=, >=, ==, !=
 -	! x: NON logique
--	X & y : logical AND
--	X && y
--	X | y ; logical OR
--	X || y :
+-	X & y : logical AND (element to element comparison)
+-	X && y : evaluates left to right examining only the first element of each vector
+-	X | y ; logical OR (element to element comparison)
+-	X || y
 -	XOR(x, y) : Exclusive OR
+- any(): are some values TRUE
+- all(): are all values TRUE
 
-- set operators (x, y, e) : 	vectors (of the same mode) containing a sequence of items (conceptually) with no duplicated values.
+## Set Operators
+set operators (x, y, e) : 	vectors (of the same mode) containing a sequence of items (conceptually) with no duplicated values.
    - union(x, y)
    - intersect(x, y)
    - setdiff(x, y)
@@ -26,20 +39,146 @@ union(x, y)
 intersect(x, y)
 setdiff(x, y)
 setequal(x, y)
+
+1 %in% x
+## [1] TRUE
 ```
 
-# Conditions
+```R
+c(1, 2) %in% c(2, 3, 4, 5)
+##[1] FALSE  TRUE
 
+z <- c("Monday", "Tuesday", "Friday")
+#Is every value in z a day of the week?
+all(z %in% c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday","Saturday", "Sunday"))
+```
+
+# Comparisons
+- `identical(x,  y)`: compare data representation
+- `all.equal(x, y)`: compare approximative equality
+
+```R
+x=1:3; y=1:3
+x==y
+##[1] TRUE TRUE TRUE
+x==3
+
+1 > c(0, 1, 2)
+## [1]  TRUE FALSE FALSE
+
+c(1, 2, 3) == c(3, 2, 1)
+##[1] FALSE  TRUE FALSE
+```
+
+Warning with **&&**, only first vector elements are compared
+```R
+x = c(TRUE, FALSE, TRUE)
+y = c(TRUE, TRUE,  TRUE)
+
+x == y  ##[1] TRUE FALSE  TRUE
+x &  y  ##[1] TRUE FALSE  TRUE
+# this is probably what we expect.
+x && y  ##[1] TRUE
+```
+
+Warning with numbers comparisons, numbers are cast to logical (positive numbers -> TRUE)
+```R
+x=1:3; y=c(1,2,4)
+x & y  ##[1] TRUE  TRUE TRUE
+
+identical(x,y)
+##[1] FALSE
+all.equal(x)   
+##[1] "Mean relative difference: 0.3333333"
+```
+
+```R
+0.9 == (1 - 0.1)         ##[1] TRUE
+identical(0.9, 1 - 0.1)  ##[1] TRUE
+all.equal(0.9, 1 - 0.1)  ##[1] TRUE
+0.9 == (1.1 - 0.2)       ##[1] FALSE
+identical(0.9, 1.1 - 0.2) ##[1] FALSE
+all.equal(0.9, 1.1 - 0.2) ##[1] TRUE
+all.equal(0.9, 1.1 - 0.2, tolerance = 1e-16) ##[1] "Mean relative difference: 1.233581e-16"
+```
+
+is between
+```R
+x <- c(5, 15)
+# 10 < x < 20
+10 < x & x <20
+(10 < x) & (x < 20)
+## [1] FALSE  TRUE
+```
+
+eval
+```R
+x = 2
+eval(1 < x & x < 3)
+[1] TRUE#
+```
+
+`&`vs `&&`: `&&` will not evaluate the second test in a pair of tests if the first test makes the result clear. We use it mainly in condition evaluations
+```R
+x = c(1,1,3)
+x[1]==x[2] & x[1]==x[3]
+## [1] FALSE
+
+x[1]==x[2] && x[1]==x[3]
+## [1] FALSE
+
+if (length(x) > 0 && any(is.na(x))) { do.something() }
+```
+- http://promberger.info/linux/2008/09/12/r-logical-operators-beware-of-the-difference-between-and/
+
+```R
+any( c(0, 1, 2) > 1) ##[1] TRUE
+all( c(0, 1, 2) > 1) ##[1] FALSE
+```
+
+# Conditional statements
+cf R help: `?Control`
+
+```R
+v = c(1,2,3)
+ifelse(v >1, 1, 0)
+
+v = 1:10
+ifelse(v<5 | v>8, v, 0)
+```
+
+## Condition Handling and Recovery: Try, TryCatch
+try is a wrapper to run an expression that might fail and allow the user's code to handle error-recovery.
+
+```R
+options(show.error.messages = FALSE)
+try(log("a"))
+print(.Last.value)
+## [1] "Error in log(\"a\") : non-numeric argument to mathematical function\n"
+## attr(,"class")
+## [1] "try-error"
+## attr(,"condition")
+## <simpleError in log("a"): non-numeric argument to mathematical function>
+
+options(show.error.messages = TRUE)
+```
+
+```R
+print(try(log("a"), TRUE))
+```
+
+```R
+tryCatch(1, finally = print("Hello"))
+```
 
 # loops
-
+Loops are not your best friend in R, you must think vector processing.
+```R
+v = c(1:5)
+for (i in v) print(i * 10)
 ```
-i = c(1:5)
-for (k in i) print(k * 10)
 
-```
-
-```
+```R
 for (k in 1:5){
 	print(k)
 }
@@ -47,11 +186,43 @@ for (k in 1:5){
 for (value in c("My", "second", "for", "loop")) {
   print(value)
 }
-
 ```
 
+```R
+g = 0
+while (g < 1){
+ 	g <- rnorm(1)
+ 	cat(g, "\n")
+}
+# break can also be used in a while
+
+repeat {
+	g <- rnorm(1)
+	if (g > 1.0) {break}
+	cat(g, "\n")
+}
 ```
-x=c(1:5,5:1)
+
+This is not something in R spirit, use vector operation whenever possible
+```R
+# z = x + y
+z <- numeric(length(x))
+for (i in 1:length(z)) z[i] <- x[i] + y[i]
+```
+
+```R
+x=1:10
+for (i in 1:length(x)) {
+   if (x[i] %% 2) {
+      y[i] <- 0
+   }
+   else y[i] <- 1
+}
+```
+This is more efficient with ``ifelse(x%%2 == 0, 1, 0)`
+
+```
+x=c(1:5, 5:1)
 y <- numeric(length(x))
 for (i in 1:length(x)) if (x[i] %% 2) y[i] <- 0 else y[i] <- 1
  [1] 0 1 0 1 0 0 1 0 1 0 #  <=> y[x%%2 == 0] = 0; y[x%%2 != 0] = 1;
@@ -142,4 +313,81 @@ Random data with R: http://www.math.csi.cuny.edu/Statistics/R/simpleR/stat007.ht
 
 
 # Programming Functions
+function (formal arguments) body
+Whenever you create a function, it gets a reference to the environment in which you created it. This
+reference is a built-in property of that function. When you are evaluating expressions in the command level
+of an R session, you are working in the global environment. When you load packages with a namespace, that namespace environment replaces the global environment
+
+```R
 rnorm2 <- function(n,mean,sd) { mean+sd*scale(rnorm(n)) }
+```
+
+```R
+add <- function(x, y) {
+   x+y # by default the value of the last line is returned.
+}
+
+add(1,2)
+## [1] 3
+```
+
+```R
+square <- function(x){
+	x2 <- x^2
+	return(x2)
+}
+square(x = 2)
+```
+
+```R
+CV <- function(x) sd(x)/mean(x)
+CV(c(1,2,4))
+## [1] [1] 0.6546537
+```
+
+```R
+foo <- function() print(x)
+x = 1
+
+foo()       
+##[1] 1
+
+foo("hello")
+## Error in foo("hello") : unused argument ("hello")
+```
+
+## Recursive Function
+```R
+fib <- function(n) if (n>2) c(fib(n-1),sum(tail(fib(n-1),2))) else if (n>=0) rep(1,n)
+
+fib(10)
+##[1]  1  1  2  3  5  8 13 21 34 55
+```
+
+```R
+factn <-function(n) if (n == 0) 1 else n*factn(n-1)
+
+factn(10)
+##[1] 3628800
+```
+
+## Function as Objects
+R functions can be treated as objects
+```R
+a <- function(n) function(a) runif(a)
+b <- a(1)
+b(10)
+```
+
+This can be useful when wanting to make many different kinds of functions
+```R
+a <- list()
+b <- function(i){ i; function() runif(i)}
+for (i in 1:10) a[[i]] <- b(i)
+a[[1]]()
+[1] 0.2617396
+a[[2]]()
+[1] 0.8822248 0.3374574
+a[[3]]()
+[1] 0.0348156 0.4212788 0.6107646
+```

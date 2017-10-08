@@ -247,14 +247,68 @@ deparse(eval(z)) #[1] "50"
 ```
 
 # Environment
+Environments consist of a frame, or collection of named objects, and a pointer to an enclosing environment.
 ```R
 > environment()
 <environment: R_GlobalEnv>
 ```
 
-```
+```R
 e1 <- new.env() ##<environment: 0x05e9ddcc>
 e1$a <- 10
 e1$b <- 20
 as.list(e1)
+```
+
+```R
+library(devtools)
+parenvs(all = TRUE)
+
+as.environment("package:stats")
+
+globalenv()  ## <environment: R_GlobalEnv>  <=> .GlobalEnv
+baseenv()    ## <environment: base>
+.BaseNamespaceEnv
+emptyenv()   ##<environment: R_EmptyEnv>
+environment() ##<environment: R_GlobalEnv>  (current active env)
+
+parent.env(globalenv()) #lookup parent env
+#<environment: 0x05ea48a4>
+#  attr(,"name")
+
+parent.env(emptyenv())
+## Error in parent.env(emptyenv()) : the empty environment has no parent
+#[1] "tools:rstudio
+
+# view the objects saved in an environment with ls or ls.str
+ls(globalenv())
+
+#R’s $ syntax to access an object in a specific environment. For example, you can access deck from the global environment:
+head(globalenv()$deck, 3)
+# assign function to save an object into a particular environment
+assign("new", "Hello Global", envir = globalenv())
+globalenv()$new ## "Hello Global"
+
+
+# runtime env
+show_env <- function(){
+  list(ran.in = environment(),
+       parent = parent.env(environment()),
+       objects = ls.str(environment()))
+}
+
+foo <- "take me to your runtime"
+show_env <- function(x = foo){
+  list(ran.in = environment(),
+       parent = parent.env(environment()),
+       objects = ls.str(environment()))
+}
+show_env(421)
+```
+
+See also good article : Advanced R  / Environments: http://adv-r.had.co.nz/Environments.html
+```R
+e = new.env() ##<environment: 0x05ead274>
+e$b = 1
+ls(e)
 ```
