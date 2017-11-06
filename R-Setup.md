@@ -183,10 +183,12 @@ print(.libPaths())
 # R IDE
 - R Studio : https://www.rstudio.com/
 - R commander (Rcmdr package)
+   - [R commander with R Studio](https://www.andrewheiss.com/blog/2012/04/17/install-r-rstudio-r-commander-windows-osx/)
 - Rattle/TogaWare : Rattle: A Graphical User Interface for Data Mining using R
    - http://rattle.togaware.com/
    - http://rattle.togaware.com/rattle-install-mswindows.html
    - Book : Data mining with Rattle and R
+- R Poor Man GUI (pmg package): https://en.wikibooks.org/wiki/R_Programming/Settings#Poor_Man.27s_GUI_.28pmg.29
 - Rexcel
 - Plugin eclipse: StatET (walware)
    - `install.packages(c("rj", "rj.gd"), repos="http://download.walware.de/rj-1.1")`

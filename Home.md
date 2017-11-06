@@ -10,7 +10,9 @@ Starting R from cmd line (R bin folder added to the %PATH%): `R`, `Rgui`.
 * [R Language Documentation](https://rdrr.io/r/)
 * [R Open (Microsoft](https://mran.microsoft.com/packages/)
 
-* `help.start()`: start the help (entry points to Manuals, Reference, Miscellaneous Material, ...)
+* `help.start()`: start the help (entry points to **Manuals**, **Reference**, Miscellaneous Material, ...)
+   * http://127.0.0.1:19695/doc/html/UserManuals.html
+   * Help is installed under %R_HOME%/doc/html/index.html, manuals are located under %R_HOME%/doc/manual
 * Package Documentation: `help(package = "datasets")`
 * `demo()`: package demos "graphics", "colors". `demo(package = .packages(all.available = TRUE)` to list all demos available.
 * **?** = `help()`: `?plot`, `help(plot)`, `help("plot")` display help on object.
@@ -106,7 +108,8 @@ save.image(file="~/Logiciels/R/test.rda")
 load("~/Logiciels/R/test.rda")
 ```
 
--https://en.wikibooks.org/wiki/R_Programming/Manage_your_workspace
+- https://en.wikibooks.org/wiki/R_Programming/Manage_your_workspace
+- https://en.wikibooks.org/wiki/R_Programming/Sample_Session
 
 ## Working Dir
 -`getwd()`: Get Working Dir
@@ -204,6 +207,8 @@ proc.time()-debut
 * [R in action book](https://www.manning.com/books/r-in-action)
 * [R for SAS and SPSS users](http://r4stats.com/books/free-version)
 * [R you ready - videos links](https://ryouready.wordpress.com/r-videos/)
+* [Programming with R swcarpentry](https://swcarpentry.github.io/r-novice-inflammation/)
+* [ProgramiZ Learn R Programming](https://www.programiz.com/r-programming)  &#9733;&#9733;&#9733;&#9734;&#9734;
 
 * https://www.rstudio.com/wp-content/uploads/2016/01/data-wrangling-french.pdf
 * https://www.rstudio.com/resources/cheatsheets/

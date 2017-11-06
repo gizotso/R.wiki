@@ -1,4 +1,6 @@
 # Graphs with R
+* http://www.r-graph-gallery.com/
+* http://rgraphgallery.blogspot.fr/
 
 ## Graph functions (default R packages graphics & stats)
 * `plot(x)`, `plot(x, y)`
@@ -245,6 +247,9 @@ library(lattice)
    * https://www.ted.com/talks/hans_rosling_shows_the_best_stats_you_ve_ever_seen#t-288159
 * [Interactive graphs and charts in R](http://blog.revolutionanalytics.com/2016/06/mapping-in-r.html)
 ![graph](http://revolution-computing.typepad.com/.a/6a010534b1db25970b01bb090f3665970d-800wi)
+
+## dygraph
+* https://rstudio.github.io/dygraphs/
 
 ## Plotly
 * Plotly https://plot.ly/
