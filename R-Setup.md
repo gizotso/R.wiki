@@ -32,8 +32,8 @@ R:.
 ```
 
 ## Windows env variables
-* R_HOME : R directory
-* R_HOME_bin : where you find R executables (R.exe, Egui.exe,...). Tp be added to the PATH variable.
+* **R_HOME** : R directory
+* **R_HOME_bin** : where you find R executables (R.exe, Egui.exe,...). Tp be added to the PATH variable.
 * R_LIBS (optional): custom directory for R packages
 * R_LIBS_USER : automatically set to folder under user's home (ex: "C:/Users/family/Documents/R/win-library/3.2")
 * HOME : automatically set to user's home directory (ex: "C:/Users/family/Documents")
