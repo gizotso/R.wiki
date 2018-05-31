@@ -101,6 +101,10 @@ package_deps("devtools")
 
 ### Available Packages (CRAN mirrors)
 ```splus
+packageStatus()
+```
+
+```splus
 # available packages : package, Version, Priority, Depends, Imports, ...
 ap <- as.data.frame(available.packages())
 ap["devtools",c("Version","Depends","Imports","Suggests")]
