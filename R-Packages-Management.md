@@ -276,7 +276,18 @@ if(!require(installr)) {
   install.packages("installr")
   require(installr)
 } #load / install+load installr
-updater() # updates R
+updateR() # updates R
+```
+
+```splus
+install.packages("installr")
+library(installr)
+updateR()
+```
+
+Then upgrade moved packages
+```splus
+update.packages(checkBuilt=TRUE)
 ```
 
 * http://stackoverflow.com/questions/1401904/painless-way-to-install-a-new-version-of-r-on-windows
