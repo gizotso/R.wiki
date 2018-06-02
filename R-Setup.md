@@ -33,7 +33,7 @@ R:.
 
 ## Windows env variables
 * R_HOME : R directory
-* R_HOME_bin : where you find R executables (R.exe, Egui.exe,...). Tp be added to the PATH variable.
+* **R_HOME_bin** : where you find R executables (R.exe, Egui.exe,...). To be added to the **PATH** variable.
 * R_LIBS (optional): custom directory for R packages
 * R_LIBS_USER : automatically set to folder under user's home (ex: "C:/Users/family/Documents/R/win-library/3.2")
 * HOME : automatically set to user's home directory (ex: "C:/Users/family/Documents")
@@ -181,7 +181,29 @@ print(.libPaths())
 
 
 # R IDE
-- R Studio : https://www.rstudio.com/
+## [R Studio](https://www.rstudio.com/)
+
+Associate .R, .Rmd files to be opened with RStudio
+
+Some utilities are packaged within RStudio : GnuGrep
+<$RStudio>\bin\gnugrep
+
+```
+R:.
+├───bin
+│   └───gnugrep
+│   └───gnudiff
+│   └───pandoc
+│   rstudio.exe
+├───R
+│   └───modules
+│    Options.R, ServerOptions.R, ...
+├───resources
+├───wwww
+├───www-symbolmaps
+```
+
+# Others
 - R commander (Rcmdr package)
    - [R commander with R Studio](https://www.andrewheiss.com/blog/2012/04/17/install-r-rstudio-r-commander-windows-osx/)
 - Rattle/TogaWare : Rattle: A Graphical User Interface for Data Mining using R
@@ -213,7 +235,7 @@ shinydata
 
 
 
-- R >Ipython notebook
+# R >Ipython notebook
    - http://stackoverflow.com/questions/18917069/r-is-there-something-like-ipython-notebook-for-r
    - http://www.r-bloggers.com/ipython-notebook-for-r-quickstart-for-ubuntu/
    - http://stackoverflow.com/questions/10294052/a-web-interface-to-an-r-program
