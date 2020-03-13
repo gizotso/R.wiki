@@ -152,6 +152,14 @@ install.packages(c("rj", "r.gd"), repos=http://download.walware.de/rj-1.1)
 install.packages("rattle", repos="http://rattle.togaware.com", type="source")
 ```
 
+### Installing older package 
+```
+require(devtools)
+install_version("ggplot2", version = "0.9.1", repos = "http://cran.us.r-project.org")
+# https://support.rstudio.com/hc/en-us/articles/219949047-Installing-older-versions-of-packages
+```
+
+
 * Package Manager : PacMan https://cran.r-project.org/web/packages/pacman/vignettes/Introduction_to_pacman.html
 * https://stackoverflow.com/questions/25017195/install-a-local-r-package-with-dependencies-from-cran-mirror
 * https://stackoverflow.com/questions/4090169/elegant-way-to-check-for-missing-packages-and-install-them
