@@ -64,14 +64,13 @@ This is the main repository for R
    * [MetaCRAN]( http://www.r-pkg.org)
 
 CRAN mirror can be selected in Rgui : "Choose Cran Mirror"
-`chooseCRANmirror()`<br>
-`chooseCRANmirror(graphics=FALSE)`
-```
-Or it can be set in cmd line or at startup
-* https://www.r-bloggers.com/permanently-setting-the-cran-repository/
+* `chooseCRANmirror()`<br>
+* `chooseCRANmirror(graphics=FALSE)`
 
+Or it can be set in cmd line or at startup
 ```
 # set a CRAN mirror at startup
+# https://www.r-bloggers.com/permanently-setting-the-cran-repository/
 local({r <- getOption("repos")
        r["CRAN"] <- "https://cloud.r-project.org"
        options(repos=r)
@@ -260,12 +259,9 @@ As an alternative, binaries can be downloaded from the CRAN but will probably re
 * https://cran.r-project.org/bin/windows/contrib/
 * https://cran.r-project.org/bin/windows/contrib/3.5/
 
-```
-
 Since March 2016, Windows and macOS binaries of CRAN packages for old versions of R (released more than 5 years ago) are made available from a central CRAN archive server instead of the CRAN mirrors
 * [CRAN FAQ : How can I get CRAN package binaries for outdated versions of R?](https://cran.r-project.org/doc/FAQ/R-FAQ.html)
 * https://cran-archive.r-project.org/bin/windows/contrib/
-
 
 
 ### Custom package install with devtools
@@ -309,7 +305,7 @@ install_deps("/path/to/package", dependencies="logical")
 ```
 
 
-### Installer function wrappers
+### Installer function utility wrappers
 Install if package is not installed
 ```
 install_package <- function(x){
