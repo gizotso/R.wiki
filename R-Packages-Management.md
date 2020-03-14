@@ -1,10 +1,12 @@
 # Packages
+* `search()`:  list of attached packages
+
 * https://mran.microsoft.com/package
+* https://www.r-bloggers.com/installing-r-packages/
 * http://en.wikibooks.org/wiki/R_Programming/Packages
 * https://www.r-bloggers.com/installing-r-packages/
 * [Search Path for package (libPaths)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/libPaths.html)
 * [library & require function](https://www.rdocumentation.org/packages/base/versions/3.4.1/topics/library)   [(difference)](https://stackoverflow.com/questions/5595512/what-is-the-difference-between-require-and-library)
-* `search()`:  list of attached packages
 * default (3.1.0 - 2014 portableApps) : base, boot, class, cluster, codetools, compiler, datasets, foriegn, graphics, grDevices, grid, KernSmooth, lattice, MASS, Matrix, methods, mgcv, nlme, nnet, parallel, rpart, spatial, splines, stats, stats4, survival, tcltk, tools, utils
 
 `library(help = splines)`: documentation on package 'splines'
@@ -18,30 +20,43 @@ When you install a package, and both the global environment (that is, your works
 and the installed package, have a function with the same name, R will ?mask? the function and use the function
 in the highest-level environment.
 
-## Repositories
+## R Repositories
+Repositories are listed under the config file %R_HOME%/etc/repositories
 Rgui : choose repositories (CRAN, CRAN extra by default)
-setRepositories()
+* `setRepositories()`
+* Check the selected repo : `getOption("repos")`
 
 ## R CRAN : The Comprehensive R Archive Network
+This is the R main repository
 * https://cran.r-project.org/
    * https://cran.rstudio.com (CRAN mirror)
+   * https://cran.rstudio.com/
    * [CRAN Mirrors](https://cran.r-project.org/mirrors.html)
 * [GitHub CRAN non official](https://github.com/cran)
 
-CRAN mirrot can be selected in Rgui : "Choose Cran Mirror"
+CRAN mirror can be selected in Rgui : "Choose Cran Mirror"
 `chooseCRANmirror()`<br>
 `chooseCRANmirror(graphics=FALSE)`
+```
+Or it can be set in cmd line or at startup
+* https://www.r-bloggers.com/permanently-setting-the-cran-repository/
 
 ```
 # set a CRAN mirror at startup
 local({r <- getOption("repos")
-       r["CRAN"] <- "http://cran.revolutionanalytics.com"
+       r["CRAN"] <- "https://cloud.r-project.org"
        options(repos=r)
       })
 ```
 
-
 ## Package Management
+This is the most epic stuff in R as package are actively developed and updated by a large community.
+Main issues
+* Some packages are abandoned and removed from the CRAN repo, thus even if running the old R version that was working fine with the package you will not be able to install it easily (std commands)
+* new R versions : when upgrading to a major R version (R 3.4, 3.5, 3.6, ...) packages should be installed again and need to be compiled against the correct R core (3.4).
+* In some cases we can also need to stick to a specific version because of constraints (production server, cloud service: Power BI service still running 3.4.4 as of 2020-03-14, ...) but when installing a old R version
+* 
+
 ### Installed Packages (R libraries)
 ```splus
 # list installed packages
@@ -90,7 +105,10 @@ packageDescription("stats")
 packageDescription("stats", fields = c("Package", "Version"))
 packageDescription("stats", fields = "Version")
 packageDescription("stats", fields = "Version", drop = FALSE)
+```
 
+### Checking dependencies
+```
 library(tools)
 # check dependencies are installed (deprecated)
 package_dependencies('Hmisc')
@@ -132,33 +150,36 @@ Default pacakges are under `.Library` -> $R_HOME/library
 
 Note : Depending on install order, dependencies installed will not be the same for a given package.
 
+#### Install std packages
+* [install.package() doc](https://www.rdocumentation.org/packages/utils/versions/3.6.2/topics/install.packages)
+
 ```splus
-# install a pacakge under a given lib
+install.packages("ggplot2")
+
+# install under a given lib
 install.packages("ggplot2", lib=Sys.getenv('R_LIBS'))
 library(ggplot2, lib.loc="/data/Rpackages/")
 
-install.packages('knitr', dependencies = TRUE)
-
-# specify CRAN mirror
+# install from a specific CRAN mirror
 install.packages('RMySQL', repos='http://cran.us.r-project.org')
+# dependency option
+install.packages('knitr', dependencies = TRUE)
+```
 
-install.packages("pmg", dependencies=TRUE)
+```splus
 # Windows users may also run the following scripts to install required libraries
 source("http://www.math.csi.cuny.edu/pmg/installpmg.R")
 
 install.packages(c("rj", "r.gd"), repos=http://download.walware.de/rj-1.1)
-
-# http://rattle.togaware.com/
 install.packages("rattle", repos="http://rattle.togaware.com", type="source")
 ```
 
-### Installing older package 
+### Installing older packages with devtools
 ```
 require(devtools)
 install_version("ggplot2", version = "0.9.1", repos = "http://cran.us.r-project.org")
 # https://support.rstudio.com/hc/en-us/articles/219949047-Installing-older-versions-of-packages
 ```
-
 
 * Package Manager : PacMan https://cran.r-project.org/web/packages/pacman/vignettes/Introduction_to_pacman.html
 * https://stackoverflow.com/questions/25017195/install-a-local-r-package-with-dependencies-from-cran-mirror
@@ -234,14 +255,19 @@ setwd("C:/Tools/R/RLibs-3.2.5")
 install_local("latticist_0.9-44.tar.gz")
 ```
 
-A Specific version
+### A Specific version
 ```
 # install version
 library(devtools)
 install_version("ggplot2", version = "0.9.1", repos = "http://cran.us.r-project.org")
 ```
 
-Install dependencies (from a pacakge dir)
+https://rdrr.io/cran/installr/man/install.packages.zip.html
+```
+install.packages.zip("https://cran.r-project.org/bin/windows/contrib/r-release/devtools_1.1.zip")
+```
+
+### Install dependencies (from a package dir)
 ```
 setwd("C:/Tools/R/RLibs-3.2.5")
 install_deps(pkg = "latticist")
@@ -251,9 +277,14 @@ install_deps("/path/to/package", dependencies="logical")
 ```
 
 ### Using Binaries
-As an alternative, binaries can be downloaded from the CRAN but will probably require latest R Version. Just need to download and unzip the library archive under the R library
+As an alternative, binaries can be downloaded from the CRAN but will probably require latest R Version. Just need to download and unzip the library archive under the R library.
+:warning: windows binaries are maintained only for most recent R versions (e.g. on 2020-03, we find binaries from R3.2 up to R4.0)
+* https://cran.r-project.org/bin/windows/contrib/
+* https://cran.r-project.org/bin/windows/contrib/3.5/
 
-### Updgrade R Package
+```
+
+### Upgrade R Packages
 `update.packages()` : updates all the packages installed with the newest version available in the repositories
 
 ```splus
@@ -272,6 +303,8 @@ remove.packages("survival", lib=Sys.getenv('R_LIBS'))
 
 uninstall.packages(c("reshape", "plyr"))
 ```
+
+
 
 
 
