@@ -1,5 +1,7 @@
 # Useful Packages
 * [CRAN Available Packages by name](https://cran.r-project.org/web/packages/available_packages_by_name.html)
+* Default packages
+   * R 3.1.0 - 2014 : base, boot, class, cluster, codetools, compiler, datasets, foriegn, graphics, grDevices, grid, KernSmooth, lattice, MASS, Matrix, methods, mgcv, nlme, nnet, parallel, rpart, spatial, splines, stats, stats4, survival, tcltk, tools, utils
 * [R Open (Miscrosoft)](https://mran.microsoft.com/rro/installed/#base)
 
 * R markdown / R Notebook : requires evaluate, digest, formatR, highrn markdown, stringr, yaml, Rcpp, htmltools, caTools, bitops, knitr, jsonlite, base64enc, rprojroot, rmarkdown
