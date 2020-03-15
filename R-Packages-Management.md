@@ -182,6 +182,7 @@ ap = ap[ap[, "Package"] %in% nip, c(1:5)]
 
 ## Installing Packages
 Note : Depending on install date and order, dependencies installed will not be the same for a given package.
+Install can be made from Rstudio or from Rgui (menu/cmds). Ih having issues in RStudio, check if it works in RGui.
 
 Install in a specific R library (usefull to keep separate default packages from additionnal and also when not having root access / Run as admin).
 Default packages are under `.Library` -> $R_HOME/library
