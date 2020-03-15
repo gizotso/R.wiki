@@ -198,7 +198,7 @@ Default packages are under `.Library` -> $R_HOME/library
 * https://stackoverflow.com/questions/25017195/install-a-local-r-package-with-dependencies-from-cran-mirror
 * https://stackoverflow.com/questions/4090169/elegant-way-to-check-for-missing-packages-and-install-them
 * https://stackoverflow.com/questions/9341635/check-for-installed-packages-before-running-install-packages
-* [CRAN archive - Prev Versions](https://cran.r-project.org/src/contrib/Archive/)
+* [Package Source Archives -> Prev Versions](https://cran.r-project.org/src/contrib/Archive/)
 
 
 #### Install packages
@@ -263,6 +263,7 @@ As an alternative, binaries can be downloaded from the CRAN but will probably re
 Since March 2016, Windows and macOS binaries of CRAN packages for old versions of R (released more than 5 years ago) are made available from a central CRAN archive server instead of the CRAN mirrors
 * [CRAN FAQ : How can I get CRAN package binaries for outdated versions of R?](https://cran.r-project.org/doc/FAQ/R-FAQ.html)
 * https://cran-archive.r-project.org/bin/windows/contrib/
+* https://cran.microsoft.com/snapshot/2018-04-01/bin/windows/contrib/3.4/
 
 
 ### Custom package install with devtools
