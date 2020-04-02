@@ -8,7 +8,7 @@
 * http://en.wikibooks.org/wiki/R_Programming/Packages
 * [Search Path for package (libPaths)](https://stat.ethz.ch/R-manual/R-devel/library/base/html/libPaths.html)
 * [library & require function](https://www.rdocumentation.org/packages/base/versions/3.4.1/topics/library)   [(difference)](https://stackoverflow.com/questions/5595512/what-is-the-difference-between-require-and-library)
-
+* [A Guide to (Re-)Installing R and Related Software](https://rpubs.com/Earlien/guide-to-installing-R)
 
 `library(help = splines)`: documentation on package 'splines'
 
@@ -203,6 +203,8 @@ Default packages are under `.Library` -> $R_HOME/library
 
 #### Install packages
 The normal method to install packages is to use the `install.packages()` function. This will either lookup for an existing binary or download an archive (source) and build the package.
+CRAN only provides binaries for one version of R prior to the current one
+
 * [install.package() doc](https://www.rdocumentation.org/packages/utils/versions/3.6.2/topics/install.packages)
 
 ```splus
@@ -230,11 +232,13 @@ source("http://www.math.csi.cuny.edu/pmg/installpmg.R")
 `install.packages(path_to_file, repos = NULL, type="source")`
 
 ```
+install.packages("RJSONIO", repos = "http://www.omegahat.org/R", type="source")
+
 install.packages("C:/Tools/R/RLibs-3.2.5/latticist_0.9-44.tar.gz", repos = NULL, type = 'source')
 install.packages("D:/PortableApps/R/R-3.5.3-LibsSrc/latticeExtra_0.6-28.tar.gz", repos = NULL, type = 'source')
 
-install.packages("RJSONIO", repos = "http://www.omegahat.org/R", type="source")
 install.packages("http://cran.r-project.org/src/contrib/Archive/RNetLogo/RNetLogo_0.9-6.tar.gz", repo=NULL, type="source")
+install.packages(http://cran.r-project.org/src/contrib/Archive/ggplot2/ggplot2_0.9.1.tar.gz, repos=NULL, type="source")
 ```
 
 #### Behind the scene, install from source File
@@ -245,6 +249,11 @@ download.packages()
 dir_temp <- tempdir()
 dir.create(dir_temp)
 pkg <- download.packages("car", dir_temp, type = "source")
+```
+
+```
+wget http://cran.r-project.org/src/contrib/Archive/ggplot2/ggplot2_0.9.1.tar.gz
+R CMD INSTALL ggplot2_0.9.1.tar.gz
 ```
 
 ```
@@ -259,6 +268,7 @@ As an alternative, binaries can be downloaded from the CRAN but will probably re
 :warning: windows binaries are maintained only for most recent R versions (e.g. on 2020-03, we find binaries from R3.2 up to R4.0)
 * https://cran.r-project.org/bin/windows/contrib/
 * https://cran.r-project.org/bin/windows/contrib/3.5/
+** https://cran.r-project.org/bin/windows/contrib/3.4/esquisse_0.1.7.zip
 
 Since March 2016, Windows and macOS binaries of CRAN packages for old versions of R (released more than 5 years ago) are made available from a central CRAN archive server instead of the CRAN mirrors
 * [CRAN FAQ : How can I get CRAN package binaries for outdated versions of R?](https://cran.r-project.org/doc/FAQ/R-FAQ.html)
@@ -305,6 +315,36 @@ install_deps(pkg = "latticist")
 install_deps(".")  
 install_deps("/path/to/package", dependencies="logical")
 ```
+
+### Microsoft Reproducibility
+
+Microsoft R Open offers predictability by default. 
+During installation, the CRAN repository is configured to point to a specific CRAN repository snapshot. For Microsoft R Open 3.5.3, this fixed CRAN repository snapshot was taken Apr 15, 2019
+* https://mran.microsoft.com/documents/rro/reproducibility
+* https://mran.microsoft.com/package/checkpoint
+* https://mran.microsoft.com/snapshot/
+* [R Open Release History](https://mran.microsoft.com/release-history)
+* [Prev R Releases for Windows](https://cran.r-project.org/bin/windows/base/old/)
+
+
+#### Microsoft R Open
+| R Open Version | Snapshot   | CRAN Repo link                   | 
+|---------|------------|-------------------------------------------------|
+| 3.5.3 (201905) | 2019-04-15 | https://cran.microsoft.com/snapshot/2019-04-15/ |
+| 3.5.2 (201804) | 2019-02-01 |   |
+| 3.4.4 ()  | 2018-04-01 | https://cran.microsoft.com/snapshot/2018-04-01/ |
+| 3.3.3 (201703)  | 2017-03-15 | https://cran.microsoft.com/snapshot/2017-03-15/ |
+
+R 3.6.0 (April, 2019)
+R 3.5.3 2019-03-11  (Great Truth)
+R 3.5.0 (April, 2018)
+R 3.4.0 (April, 2017)
+R 3.4.4 	2018-03-15 
+
+```
+install.packages( "devtools", repos = "https://mran.microsoft.com/snapshot/2018-06-01/")
+```
+
 
 
 ### Installer function utility wrappers
