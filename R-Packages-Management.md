@@ -328,18 +328,15 @@ During installation, the CRAN repository is configured to point to a specific CR
 
 
 #### Microsoft R Open
-| R Open Version | Snapshot   | CRAN Repo link                   | 
-|---------|------------|-------------------------------------------------|
-| 3.5.3 (201905) | 2019-04-15 | https://cran.microsoft.com/snapshot/2019-04-15/ |
-| 3.5.2 (201804) | 2019-02-01 |   |
-| 3.4.4 ()  | 2018-04-01 | https://cran.microsoft.com/snapshot/2018-04-01/ |
-| 3.3.3 (201703)  | 2017-03-15 | https://cran.microsoft.com/snapshot/2017-03-15/ |
+|R Version| R Release | R Open | Snapshot   | CRAN Repo link                   | 
+|-----|----------|-------|------------|-------------------------------------------------|
+|3.5.3| 20190311 |201905 | 2019-04-15 | https://cran.microsoft.com/snapshot/2019-04-15/ |
+|3.5.2| 201812   |201904 | 2019-02-01 | |
+|3.4.4| 20180315 |201804 | 2018-04-01 | https://cran.microsoft.com/snapshot/2018-04-01/ |
+|3.3.3| 201604   |201703 | 2017-03-15 | https://cran.microsoft.com/snapshot/2017-03-15/ |
 
-R 3.6.0 (April, 2019)
-R 3.5.3 2019-03-11  (Great Truth)
-R 3.5.0 (April, 2018)
-R 3.4.0 (April, 2017)
-R 3.4.4 	2018-03-15 
+R 3.6.0 (April, 2019), R 3.5.0 (April, 2018), R 3.4.0 (April, 2017)
+
 
 ```
 install.packages( "devtools", repos = "https://mran.microsoft.com/snapshot/2018-06-01/")
