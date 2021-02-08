@@ -330,8 +330,9 @@ During installation, the CRAN repository is configured to point to a specific CR
 #### Microsoft R Open
 |R Version| R Release | R Open | Snapshot   | CRAN Repo link                   | 
 |-----|----------|-------|------------|-------------------------------------------------|
+|3.6.3| 20200229 |       |            | https://cran.microsoft.com/snapshot/2020-04-01/ |
 |3.5.3| 20190311 |201905 | 2019-04-15 | https://cran.microsoft.com/snapshot/2019-04-15/ |
-|3.5.2| 201812   |201904 | 2019-02-01 | |
+|3.5.2| 201812   |201904 | 2019-02-01 |                                                 |
 |3.4.4| 20180315 |201804 | 2018-04-01 | https://cran.microsoft.com/snapshot/2018-04-01/ |
 |3.3.3| 201604   |201703 | 2017-03-15 | https://cran.microsoft.com/snapshot/2017-03-15/ |
 
